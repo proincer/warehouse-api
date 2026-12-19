@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Warehouse API
   description: API to manage a warehouse with aisles, shelves and levels
-  version: 2.0.0
+  version: 2.1.0
 servers:
   - url: http://localhost:8080
     description: Spring Boot API
