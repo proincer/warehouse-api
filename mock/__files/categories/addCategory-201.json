@@ -1,0 +1,10 @@
+{
+  "id": 4,
+  "name": "Fontanería",
+  "code": "FON",
+  "description": "Tuberías, grifos y racores",
+  "maxTemperature": 35.0,
+  "priority": 3,
+  "active": true,
+  "creationDate": "2026-12-06"
+}

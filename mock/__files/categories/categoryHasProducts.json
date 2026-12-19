@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "The category has products and cannot be deleted",
+  "errors": {}
+}

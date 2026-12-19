@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Tornillería",
+    "code": "TOR",
+    "description": "Tornillos, tuercas y arandelas",
+    "maxTemperature": 25.0,
+    "priority": 2,
+    "active": true,
+    "creationDate": "2026-12-06"
+  },
+  {
+    "id": 2,
+    "name": "Electricidad",
+    "code": "ELE",
+    "description": "Cables, enchufes e interruptores",
+    "maxTemperature": 30.0,
+    "priority": 3,
+    "active": true,
+    "creationDate": "2026-12-06"
+  }
+]
