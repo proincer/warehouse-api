@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "The product has movements and cannot be deleted",
+  "errors": {}
+}

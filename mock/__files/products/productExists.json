@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "A product with that material code already exists",
+  "errors": {}
+}

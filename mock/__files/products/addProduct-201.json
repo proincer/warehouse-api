@@ -1,0 +1,17 @@
+{
+  "id": 4,
+  "materialCode": 1020300047,
+  "description": "Arandela plana M8 cincada",
+  "unitOfMeasure": "CAJA",
+  "price": 3.2,
+  "stock": 25,
+  "minStock": 5,
+  "active": true,
+  "registrationDate": "2026-12-07",
+  "categoryId": 1,
+  "categoryName": "Tornillería",
+  "supplierId": 1,
+  "supplierName": "Suministros Industriales Ebro",
+  "locationId": 1,
+  "locationCode": "A01-S03-L2"
+}

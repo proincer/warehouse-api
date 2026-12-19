@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "materialCode": 1020300045,
+    "description": "Tornillo M8x20 cincado cabeza allen",
+    "unitOfMeasure": "CAJA",
+    "price": 12.5,
+    "stock": 40,
+    "minStock": 10,
+    "active": true,
+    "registrationDate": "2026-12-07",
+    "categoryId": 1,
+    "categoryName": "Tornillería",
+    "supplierId": 1,
+    "supplierName": "Suministros Industriales Ebro",
+    "locationId": 1,
+    "locationCode": "A01-S03-L2"
+  },
+  {
+    "id": 2,
+    "materialCode": 1020300046,
+    "description": "Tuerca M8 cincada",
+    "unitOfMeasure": "CAJA",
+    "price": 6.9,
+    "stock": 8,
+    "minStock": 10,
+    "active": true,
+    "registrationDate": "2026-12-07",
+    "categoryId": 1,
+    "categoryName": "Tornillería",
+    "supplierId": 1,
+    "supplierName": "Suministros Industriales Ebro",
+    "locationId": 1,
+    "locationCode": "A01-S03-L2"
+  }
+]

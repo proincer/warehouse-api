@@ -1,0 +1,19 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PUT",
+    "url": "/products/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.materialCode == 1020300046)]"
+      }
+    ]
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "products/productExists.json"
+  }
+}

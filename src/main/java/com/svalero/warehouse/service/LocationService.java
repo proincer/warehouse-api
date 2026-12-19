@@ -6,6 +6,7 @@ import com.svalero.warehouse.dto.LocationOutDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.LocationNotFoundException;
 import com.svalero.warehouse.repository.LocationRepository;
+import com.svalero.warehouse.repository.ProductRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,8 @@ public class LocationService {
 
     @Autowired
     private LocationRepository locationRepository;
+    @Autowired
+    private ProductRepository productRepository;
     @Autowired
     private ModelMapper modelMapper;
 
@@ -63,9 +66,12 @@ public class LocationService {
         return modelMapper.map(updatedLocation, LocationOutDto.class);
     }
 
-    public void deleteLocation(long locationId) throws LocationNotFoundException {
+    public void deleteLocation(long locationId) throws LocationNotFoundException, ConflictException {
         Location location = locationRepository.findById(locationId)
                 .orElseThrow(LocationNotFoundException::new);
+        if (productRepository.existsByLocationId(locationId)) {
+            throw new ConflictException("The location has products and cannot be deleted");
+        }
         locationRepository.delete(location);
     }
 }
