@@ -1,0 +1,11 @@
+{
+  "id": 4,
+  "name": "Andrés Lázaro Gil",
+  "dni": "55667788K",
+  "email": "andres.lazaro@almacen.es",
+  "position": "Mozo de almacén",
+  "salary": 1650.0,
+  "accessLevel": 1,
+  "active": true,
+  "hireDate": "2026-12-07"
+}

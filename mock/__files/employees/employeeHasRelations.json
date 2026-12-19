@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "The employee has movements and cannot be deleted",
+  "errors": {}
+}

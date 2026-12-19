@@ -1,0 +1,14 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "url": "/employees/99"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "employees/employeeNotFound.json"
+  }
+}
