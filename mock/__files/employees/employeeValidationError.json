@@ -1,0 +1,7 @@
+{
+  "errorCode": 400,
+  "errorMessage": "Validation error",
+  "errors": {
+    "dni": "DNI is required"
+  }
+}

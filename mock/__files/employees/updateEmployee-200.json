@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "name": "Laura Gómez Pérez",
+  "dni": "12345678Z",
+  "email": "laura.gomez@almacen.es",
+  "position": "Encargado de turno",
+  "salary": 1650.0,
+  "accessLevel": 2,
+  "active": true,
+  "hireDate": "2025-09-01"
+}

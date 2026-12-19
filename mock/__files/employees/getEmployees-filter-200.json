@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "name": "Laura Gómez Pérez",
+    "dni": "12345678Z",
+    "email": "laura.gomez@almacen.es",
+    "position": "Mozo de almacén",
+    "salary": 1650.0,
+    "accessLevel": 1,
+    "active": true,
+    "hireDate": "2025-09-01"
+  },
+  {
+    "id": 2,
+    "name": "Javier Martín Sanz",
+    "dni": "87654321X",
+    "email": "javier.martin@almacen.es",
+    "position": "Jefe de almacén",
+    "salary": 2300.0,
+    "accessLevel": 3,
+    "active": true,
+    "hireDate": "2019-03-11"
+  }
+]

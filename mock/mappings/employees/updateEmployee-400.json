@@ -1,0 +1,22 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PUT",
+    "url": "/employees/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.dni",
+          "absent": true
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "employees/employeeValidationError.json"
+  }
+}
