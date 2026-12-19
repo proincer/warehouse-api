@@ -1,0 +1,19 @@
+[
+  {
+    "id": 2,
+    "materialCode": 1020300046,
+    "description": "Tuerca M8 cincada",
+    "unitOfMeasure": "CAJA",
+    "price": 6.9,
+    "stock": 8,
+    "minStock": 10,
+    "active": true,
+    "registrationDate": "2026-12-07",
+    "categoryId": 1,
+    "categoryName": "Tornillería",
+    "supplierId": 1,
+    "supplierName": "Suministros Industriales Ebro",
+    "locationId": 1,
+    "locationCode": "A01-S03-L2"
+  }
+]

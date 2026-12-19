@@ -32,6 +32,13 @@ public class ProductController {
         return new ResponseEntity<>(products, HttpStatus.OK);
     }
 
+    @GetMapping("/products/low-stock")
+    public ResponseEntity<List<ProductOutDto>> getLowStockProducts() {
+        logger.info("GET /products/low-stock");
+        List<ProductOutDto> products = productService.getLowStockProducts();
+        return new ResponseEntity<>(products, HttpStatus.OK);
+    }
+
     @GetMapping("/products/{productId}")
     public ResponseEntity<ProductOutDto> getProduct(@PathVariable long productId) throws ProductNotFoundException {
         logger.info("GET /products/{}", productId);

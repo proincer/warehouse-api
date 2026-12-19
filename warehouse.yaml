@@ -94,6 +94,25 @@ paths:
           $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /categories/stock-summary:
+    get:
+      tags:
+        - Categories
+      summary: Returns the stock summary of each category
+      description: 'For each category: number of active products, units in stock and value of the stock (stock x price), from
+        the highest value (native SQL query).'
+      operationId: getStockSummary
+      responses:
+        '200':
+          description: Stock summary by category
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryStockSummary'
+        '500': &id030
+          $ref: '#/components/responses/InternalServerError'
   /categories/{categoryId}:
     parameters:
       - $ref: '#/components/parameters/CategoryId'
@@ -683,7 +702,7 @@ paths:
         description: Product details
         content:
           application/json:
-            schema: &id030
+            schema: &id031
               $ref: '#/components/schemas/ProductIn'
       responses:
         '201':
@@ -699,6 +718,24 @@ paths:
           $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /products/low-stock:
+    get:
+      tags:
+        - Products
+      summary: Returns the products with low stock
+      description: Returns the active products whose stock is lower than their minimum stock, from the lowest stock (JPQL
+        query).
+      operationId: getLowStockProducts
+      responses:
+        '200':
+          description: Products to restock (empty if there are none)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductOut'
+        '500': *id030
   /products/{productId}:
     parameters:
       - $ref: '#/components/parameters/ProductId'
@@ -730,20 +767,20 @@ paths:
         description: New product details
         content:
           application/json:
-            schema: *id030
+            schema: *id031
       responses:
-        '200': &id031
+        '200': &id032
           description: The product has been modified
           content:
             application/json:
               schema: *id029
-        '400': &id032
+        '400': &id033
           $ref: '#/components/responses/BadRequest'
-        '404': &id033
+        '404': &id034
           $ref: '#/components/responses/NotFound'
-        '409': &id034
+        '409': &id035
           $ref: '#/components/responses/Conflict'
-        '500': &id035
+        '500': &id036
           $ref: '#/components/responses/InternalServerError'
     patch:
       tags:
@@ -759,11 +796,11 @@ paths:
             schema:
               $ref: '#/components/schemas/ProductPatch'
       responses:
-        '200': *id031
-        '400': *id032
-        '404': *id033
-        '409': *id034
-        '500': *id035
+        '200': *id032
+        '400': *id033
+        '404': *id034
+        '409': *id035
+        '500': *id036
     delete:
       tags:
         - Products
@@ -817,7 +854,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id036
+                items: &id037
                   $ref: '#/components/schemas/TechnicalSheetOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -835,14 +872,14 @@ paths:
         description: Technical sheet details
         content:
           application/json:
-            schema: &id037
+            schema: &id038
               $ref: '#/components/schemas/TechnicalSheetIn'
       responses:
         '201':
           description: The technical sheet has been registered
           content:
             application/json:
-              schema: *id036
+              schema: *id037
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -864,7 +901,7 @@ paths:
           description: The technical sheet
           content:
             application/json:
-              schema: *id036
+              schema: *id037
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -882,20 +919,20 @@ paths:
         description: New technical sheet details
         content:
           application/json:
-            schema: *id037
+            schema: *id038
       responses:
-        '200': &id038
+        '200': &id039
           description: The technical sheet has been modified
           content:
             application/json:
-              schema: *id036
-        '400': &id039
+              schema: *id037
+        '400': &id040
           $ref: '#/components/responses/BadRequest'
-        '404': &id040
+        '404': &id041
           $ref: '#/components/responses/NotFound'
-        '409': &id041
+        '409': &id042
           $ref: '#/components/responses/Conflict'
-        '500': &id042
+        '500': &id043
           $ref: '#/components/responses/InternalServerError'
     patch:
       tags:
@@ -911,11 +948,11 @@ paths:
             schema:
               $ref: '#/components/schemas/TechnicalSheetPatch'
       responses:
-        '200': *id038
-        '400': *id039
-        '404': *id040
-        '409': *id041
-        '500': *id042
+        '200': *id039
+        '400': *id040
+        '404': *id041
+        '409': *id042
+        '500': *id043
     delete:
       tags:
         - TechnicalSheets
@@ -973,7 +1010,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id043
+                items: &id044
                   $ref: '#/components/schemas/MovementOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -992,20 +1029,57 @@ paths:
         description: Movement details
         content:
           application/json:
-            schema: &id044
+            schema: &id045
               $ref: '#/components/schemas/MovementIn'
       responses:
         '201':
           description: The movement has been registered
           content:
             application/json:
-              schema: *id043
+              schema: *id044
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /movements/between:
+    get:
+      tags:
+        - Movements
+      summary: Returns the movements between two dates
+      description: Returns the movements from the start of the "from" day to the end of the "to" day, from the oldest (JPQL
+        query with parameters).
+      operationId: getMovementsBetween
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: First day (yyyy-MM-dd)
+          schema:
+            type: string
+            format: date
+          example: '2026-12-01'
+        - name: to
+          in: query
+          required: true
+          description: Last day (yyyy-MM-dd), equal to or after "from"
+          schema:
+            type: string
+            format: date
+          example: '2026-12-31'
+      responses:
+        '200':
+          description: Movements of the period (empty if there are none)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MovementOut'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500': *id030
   /movements/{movementId}:
     parameters:
       - $ref: '#/components/parameters/MovementId'
@@ -1019,7 +1093,7 @@ paths:
           description: The movement
           content:
             application/json:
-              schema: *id043
+              schema: *id044
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -1037,18 +1111,18 @@ paths:
         description: New movement details
         content:
           application/json:
-            schema: *id044
+            schema: *id045
       responses:
-        '200': &id045
+        '200': &id046
           description: The movement has been modified
           content:
             application/json:
-              schema: *id043
-        '400': &id046
+              schema: *id044
+        '400': &id047
           $ref: '#/components/responses/BadRequest'
-        '404': &id047
+        '404': &id048
           $ref: '#/components/responses/NotFound'
-        '500': &id048
+        '500': &id049
           $ref: '#/components/responses/InternalServerError'
     patch:
       tags:
@@ -1065,10 +1139,10 @@ paths:
             schema:
               $ref: '#/components/schemas/MovementPatch'
       responses:
-        '200': *id045
-        '400': *id046
-        '404': *id047
-        '500': *id048
+        '200': *id046
+        '400': *id047
+        '404': *id048
+        '500': *id049
     delete:
       tags:
         - Movements
@@ -1582,7 +1656,7 @@ components:
           type: string
           description: Unit of measure
           example: CAJA
-          enum: &id049
+          enum: &id050
             - UD
             - CAJA
             - KG
@@ -1643,7 +1717,7 @@ components:
           type: string
           description: Unit of measure
           example: CAJA
-          enum: *id049
+          enum: *id050
         price:
           type: number
           format: float
@@ -1707,7 +1781,7 @@ components:
               type: string
               description: Location code
               example: A01-S03-L2
-        - *id030
+        - *id031
     TechnicalSheetIn:
       type: object
       required:
@@ -1851,7 +1925,7 @@ components:
               type: string
               description: Product description
               example: Tornillo M8x20 cincado cabeza allen
-        - *id037
+        - *id038
     MovementIn:
       type: object
       required:
@@ -1864,7 +1938,7 @@ components:
           type: string
           description: 'Movement type: ENTRY adds, EXIT subtracts and ADJUSTMENT sets the stock'
           example: ENTRY
-          enum: &id050
+          enum: &id051
             - ENTRY
             - EXIT
             - ADJUSTMENT
@@ -1907,7 +1981,7 @@ components:
           type: string
           description: 'Movement type: ENTRY adds, EXIT subtracts and ADJUSTMENT sets the stock'
           example: ENTRY
-          enum: *id050
+          enum: *id051
         quantity:
           type: integer
           format: int32
@@ -1971,7 +2045,34 @@ components:
               type: string
               description: Employee name
               example: Laura Gómez Pérez
-        - *id044
+        - *id045
+    CategoryStockSummary:
+      type: object
+      properties:
+        categoryId:
+          type: integer
+          format: int64
+          description: Category identifier
+          example: 1
+        categoryName:
+          type: string
+          description: Category name
+          example: Tornillería
+        productCount:
+          type: integer
+          format: int64
+          description: Number of active products
+          example: 2
+        totalUnits:
+          type: integer
+          format: int64
+          description: Units in stock
+          example: 48
+        stockValue:
+          type: number
+          format: double
+          description: Value of the stock (stock x price)
+          example: 555.2
     ErrorResponse:
       type: object
       properties:

@@ -3,6 +3,7 @@ package com.svalero.warehouse.controller;
 import com.svalero.warehouse.dto.CategoryInDto;
 import com.svalero.warehouse.dto.CategoryOutDto;
 import com.svalero.warehouse.dto.CategoryPatchDto;
+import com.svalero.warehouse.dto.CategoryStockSummaryDto;
 import com.svalero.warehouse.exception.CategoryNotFoundException;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.service.CategoryService;
@@ -31,6 +32,13 @@ public class CategoryController {
         logger.info("GET /categories (name={}, active={}, priority={})", name, active, priority);
         List<CategoryOutDto> categories = categoryService.getCategories(name, active, priority);
         return new ResponseEntity<>(categories, HttpStatus.OK);
+    }
+
+    @GetMapping("/categories/stock-summary")
+    public ResponseEntity<List<CategoryStockSummaryDto>> getStockSummary() {
+        logger.info("GET /categories/stock-summary");
+        List<CategoryStockSummaryDto> summary = categoryService.getStockSummary();
+        return new ResponseEntity<>(summary, HttpStatus.OK);
     }
 
     @GetMapping("/categories/{categoryId}")
