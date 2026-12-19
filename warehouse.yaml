@@ -127,19 +127,38 @@ paths:
           application/json:
             schema: *id002
       responses:
-        '200':
+        '200': &id003
           description: The category has been modified
           content:
             application/json:
               schema: *id001
-        '400':
+        '400': &id004
           $ref: '#/components/responses/BadRequest'
-        '404':
+        '404': &id005
           $ref: '#/components/responses/NotFound'
-        '409':
+        '409': &id006
           $ref: '#/components/responses/Conflict'
-        '500':
+        '500': &id007
           $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags:
+        - Categories
+      summary: Modifies some fields of a category
+      description: Modifies only the fields sent in the body; the fields that are not sent keep their value.
+      operationId: patchCategory
+      requestBody:
+        required: true
+        description: Fields to modify (all of them are optional)
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryPatch'
+      responses:
+        '200': *id003
+        '400': *id004
+        '404': *id005
+        '409': *id006
+        '500': *id007
     delete:
       tags:
         - Categories
@@ -195,7 +214,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id003
+                items: &id008
                   $ref: '#/components/schemas/SupplierOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -212,14 +231,14 @@ paths:
         description: Supplier details
         content:
           application/json:
-            schema: &id004
+            schema: &id009
               $ref: '#/components/schemas/SupplierIn'
       responses:
         '201':
           description: The supplier has been registered
           content:
             application/json:
-              schema: *id003
+              schema: *id008
         '400':
           $ref: '#/components/responses/BadRequest'
         '409':
@@ -239,7 +258,7 @@ paths:
           description: The supplier
           content:
             application/json:
-              schema: *id003
+              schema: *id008
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -257,21 +276,40 @@ paths:
         description: New supplier details
         content:
           application/json:
-            schema: *id004
+            schema: *id009
       responses:
-        '200':
+        '200': &id010
           description: The supplier has been modified
           content:
             application/json:
-              schema: *id003
-        '400':
+              schema: *id008
+        '400': &id011
           $ref: '#/components/responses/BadRequest'
-        '404':
+        '404': &id012
           $ref: '#/components/responses/NotFound'
-        '409':
+        '409': &id013
           $ref: '#/components/responses/Conflict'
-        '500':
+        '500': &id014
           $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags:
+        - Suppliers
+      summary: Modifies some fields of a supplier
+      description: Modifies only the fields sent in the body; the fields that are not sent keep their value.
+      operationId: patchSupplier
+      requestBody:
+        required: true
+        description: Fields to modify (all of them are optional)
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierPatch'
+      responses:
+        '200': *id010
+        '400': *id011
+        '404': *id012
+        '409': *id013
+        '500': *id014
     delete:
       tags:
         - Suppliers
@@ -329,7 +367,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id005
+                items: &id015
                   $ref: '#/components/schemas/LocationOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -346,14 +384,14 @@ paths:
         description: Location details
         content:
           application/json:
-            schema: &id006
+            schema: &id016
               $ref: '#/components/schemas/LocationIn'
       responses:
         '201':
           description: The location has been registered
           content:
             application/json:
-              schema: *id005
+              schema: *id015
         '400':
           $ref: '#/components/responses/BadRequest'
         '409':
@@ -373,7 +411,7 @@ paths:
           description: The location
           content:
             application/json:
-              schema: *id005
+              schema: *id015
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -391,21 +429,40 @@ paths:
         description: New location details
         content:
           application/json:
-            schema: *id006
+            schema: *id016
       responses:
-        '200':
+        '200': &id017
           description: The location has been modified
           content:
             application/json:
-              schema: *id005
-        '400':
+              schema: *id015
+        '400': &id018
           $ref: '#/components/responses/BadRequest'
-        '404':
+        '404': &id019
           $ref: '#/components/responses/NotFound'
-        '409':
+        '409': &id020
           $ref: '#/components/responses/Conflict'
-        '500':
+        '500': &id021
           $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags:
+        - Locations
+      summary: Modifies some fields of a location
+      description: Modifies only the fields sent in the body; the fields that are not sent keep their value.
+      operationId: patchLocation
+      requestBody:
+        required: true
+        description: Fields to modify (all of them are optional)
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationPatch'
+      responses:
+        '200': *id017
+        '400': *id018
+        '404': *id019
+        '409': *id020
+        '500': *id021
     delete:
       tags:
         - Locations
@@ -459,7 +516,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id007
+                items: &id022
                   $ref: '#/components/schemas/EmployeeOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -476,14 +533,14 @@ paths:
         description: Employee details
         content:
           application/json:
-            schema: &id008
+            schema: &id023
               $ref: '#/components/schemas/EmployeeIn'
       responses:
         '201':
           description: The employee has been registered
           content:
             application/json:
-              schema: *id007
+              schema: *id022
         '400':
           $ref: '#/components/responses/BadRequest'
         '409':
@@ -503,7 +560,7 @@ paths:
           description: The employee
           content:
             application/json:
-              schema: *id007
+              schema: *id022
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -521,21 +578,40 @@ paths:
         description: New employee details
         content:
           application/json:
-            schema: *id008
+            schema: *id023
       responses:
-        '200':
+        '200': &id024
           description: The employee has been modified
           content:
             application/json:
-              schema: *id007
-        '400':
+              schema: *id022
+        '400': &id025
           $ref: '#/components/responses/BadRequest'
-        '404':
+        '404': &id026
           $ref: '#/components/responses/NotFound'
-        '409':
+        '409': &id027
           $ref: '#/components/responses/Conflict'
-        '500':
+        '500': &id028
           $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags:
+        - Employees
+      summary: Modifies some fields of a employee
+      description: Modifies only the fields sent in the body; the fields that are not sent keep their value.
+      operationId: patchEmployee
+      requestBody:
+        required: true
+        description: Fields to modify (all of them are optional)
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeePatch'
+      responses:
+        '200': *id024
+        '400': *id025
+        '404': *id026
+        '409': *id027
+        '500': *id028
     delete:
       tags:
         - Employees
@@ -590,7 +666,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id009
+                items: &id029
                   $ref: '#/components/schemas/ProductOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -607,14 +683,14 @@ paths:
         description: Product details
         content:
           application/json:
-            schema: &id010
+            schema: &id030
               $ref: '#/components/schemas/ProductIn'
       responses:
         '201':
           description: The product has been registered
           content:
             application/json:
-              schema: *id009
+              schema: *id029
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -636,7 +712,7 @@ paths:
           description: The product
           content:
             application/json:
-              schema: *id009
+              schema: *id029
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -654,21 +730,40 @@ paths:
         description: New product details
         content:
           application/json:
-            schema: *id010
+            schema: *id030
       responses:
-        '200':
+        '200': &id031
           description: The product has been modified
           content:
             application/json:
-              schema: *id009
-        '400':
+              schema: *id029
+        '400': &id032
           $ref: '#/components/responses/BadRequest'
-        '404':
+        '404': &id033
           $ref: '#/components/responses/NotFound'
-        '409':
+        '409': &id034
           $ref: '#/components/responses/Conflict'
-        '500':
+        '500': &id035
           $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags:
+        - Products
+      summary: Modifies some fields of a product
+      description: Modifies only the fields sent in the body; the fields that are not sent keep their value.
+      operationId: patchProduct
+      requestBody:
+        required: true
+        description: Fields to modify (all of them are optional)
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductPatch'
+      responses:
+        '200': *id031
+        '400': *id032
+        '404': *id033
+        '409': *id034
+        '500': *id035
     delete:
       tags:
         - Products
@@ -722,7 +817,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id011
+                items: &id036
                   $ref: '#/components/schemas/TechnicalSheetOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -740,14 +835,14 @@ paths:
         description: Technical sheet details
         content:
           application/json:
-            schema: &id012
+            schema: &id037
               $ref: '#/components/schemas/TechnicalSheetIn'
       responses:
         '201':
           description: The technical sheet has been registered
           content:
             application/json:
-              schema: *id011
+              schema: *id036
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -769,7 +864,7 @@ paths:
           description: The technical sheet
           content:
             application/json:
-              schema: *id011
+              schema: *id036
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -787,21 +882,40 @@ paths:
         description: New technical sheet details
         content:
           application/json:
-            schema: *id012
+            schema: *id037
       responses:
-        '200':
+        '200': &id038
           description: The technical sheet has been modified
           content:
             application/json:
-              schema: *id011
-        '400':
+              schema: *id036
+        '400': &id039
           $ref: '#/components/responses/BadRequest'
-        '404':
+        '404': &id040
           $ref: '#/components/responses/NotFound'
-        '409':
+        '409': &id041
           $ref: '#/components/responses/Conflict'
-        '500':
+        '500': &id042
           $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags:
+        - TechnicalSheets
+      summary: Modifies some fields of a technical sheet
+      description: Modifies only the fields sent in the body; the fields that are not sent keep their value.
+      operationId: patchTechnicalSheet
+      requestBody:
+        required: true
+        description: Fields to modify (all of them are optional)
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TechnicalSheetPatch'
+      responses:
+        '200': *id038
+        '400': *id039
+        '404': *id040
+        '409': *id041
+        '500': *id042
     delete:
       tags:
         - TechnicalSheets
@@ -859,7 +973,7 @@ paths:
             application/json:
               schema:
                 type: array
-                items: &id013
+                items: &id043
                   $ref: '#/components/schemas/MovementOut'
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -878,14 +992,14 @@ paths:
         description: Movement details
         content:
           application/json:
-            schema: &id014
+            schema: &id044
               $ref: '#/components/schemas/MovementIn'
       responses:
         '201':
           description: The movement has been registered
           content:
             application/json:
-              schema: *id013
+              schema: *id043
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -905,7 +1019,7 @@ paths:
           description: The movement
           content:
             application/json:
-              schema: *id013
+              schema: *id043
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -923,19 +1037,38 @@ paths:
         description: New movement details
         content:
           application/json:
-            schema: *id014
+            schema: *id044
       responses:
-        '200':
+        '200': &id045
           description: The movement has been modified
           content:
             application/json:
-              schema: *id013
-        '400':
+              schema: *id043
+        '400': &id046
           $ref: '#/components/responses/BadRequest'
-        '404':
+        '404': &id047
           $ref: '#/components/responses/NotFound'
-        '500':
+        '500': &id048
           $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags:
+        - Movements
+      summary: Modifies some fields of a movement
+      description: Modifies only the fields sent in the body; the fields that are not sent keep their value. It does not recalculate
+        the stock.
+      operationId: patchMovement
+      requestBody:
+        required: true
+        description: Fields to modify (all of them are optional)
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MovementPatch'
+      responses:
+        '200': *id045
+        '400': *id046
+        '404': *id047
+        '500': *id048
     delete:
       tags:
         - Movements
@@ -1054,6 +1187,42 @@ components:
           type: boolean
           description: Whether the category is active
           example: true
+    CategoryPatch:
+      type: object
+      description: All the fields are optional
+      properties:
+        name:
+          type: string
+          description: Category name (unique)
+          example: Tornillería
+          minLength: 1
+        code:
+          type: string
+          description: Category code (3 uppercase letters)
+          example: TOR
+          pattern: ^[A-Z]{3}$
+        description:
+          type: string
+          description: Category description
+          example: Tornillos, tuercas y arandelas
+        maxTemperature:
+          type: number
+          format: float
+          description: Maximum storage temperature in ºC
+          example: 25.0
+          minimum: -30
+          maximum: 50
+        priority:
+          type: integer
+          format: int32
+          description: Picking priority (1 = highest, 5 = lowest)
+          example: 2
+          minimum: 1
+          maximum: 5
+        active:
+          type: boolean
+          description: Whether the category is active
+          example: true
     CategoryOut:
       allOf:
         - type: object
@@ -1111,6 +1280,47 @@ components:
           type: boolean
           description: Whether the supplier is active
           example: true
+    SupplierPatch:
+      type: object
+      description: All the fields are optional
+      properties:
+        supplierCode:
+          type: string
+          description: Supplier code (unique, 10 to 20 uppercase letters and digits)
+          example: PRV2026000001
+          pattern: ^[A-Z0-9]{10,20}$
+        name:
+          type: string
+          description: Supplier name
+          example: Suministros Industriales Ebro
+          minLength: 1
+        email:
+          type: string
+          description: Contact email
+          example: pedidos@suministrosebro.es
+          format: email
+        phone:
+          type: string
+          description: Contact phone (9 digits)
+          example: '976123456'
+          pattern: ^[0-9]{9}$
+        rating:
+          type: number
+          format: float
+          description: Supplier rating (0 to 5)
+          example: 4.5
+          minimum: 0
+          maximum: 5
+        deliveryDays:
+          type: integer
+          format: int32
+          description: Usual delivery time in days
+          example: 3
+          minimum: 1
+        active:
+          type: boolean
+          description: Whether the supplier is active
+          example: true
     SupplierOut:
       allOf:
         - type: object
@@ -1125,7 +1335,7 @@ components:
               format: date
               description: Date when the supplier was registered
               example: '2026-12-07'
-        - *id004
+        - *id009
     LocationIn:
       type: object
       required:
@@ -1133,6 +1343,59 @@ components:
         - aisle
         - shelf
         - level
+      properties:
+        code:
+          type: string
+          description: 'Location code (unique): aisle, shelf and level'
+          example: A01-S03-L2
+          pattern: ^A[0-9]{2}-S[0-9]{2}-L[0-9]{1,2}$
+        aisle:
+          type: integer
+          format: int32
+          description: Aisle number
+          example: 1
+          minimum: 1
+          maximum: 99
+        shelf:
+          type: integer
+          format: int32
+          description: Shelf number inside the aisle
+          example: 3
+          minimum: 1
+          maximum: 99
+        level:
+          type: integer
+          format: int32
+          description: Storage level (height) of the shelf
+          example: 2
+          minimum: 1
+          maximum: 10
+        maxLoadKg:
+          type: number
+          format: float
+          description: Maximum load in kg
+          example: 500.0
+          minimum: 0
+          exclusiveMinimum: true
+        maxHeightCm:
+          type: number
+          format: float
+          description: Maximum height of the goods in cm
+          example: 50.0
+          minimum: 0
+          exclusiveMinimum: true
+        available:
+          type: boolean
+          description: Whether the location can be used (false = blocked)
+          example: true
+        revisionDate:
+          type: string
+          format: date
+          description: Date of the last safety revision
+          example: '2026-11-15'
+    LocationPatch:
+      type: object
+      description: All the fields are optional
       properties:
         code:
           type: string
@@ -1192,7 +1455,7 @@ components:
               format: int64
               description: Location identifier
               example: 1
-        - *id006
+        - *id016
     EmployeeIn:
       type: object
       required:
@@ -1240,6 +1503,52 @@ components:
           format: date
           description: Hire date (today if not sent)
           example: '2025-09-01'
+    EmployeePatch:
+      type: object
+      description: All the fields are optional
+      properties:
+        name:
+          type: string
+          description: Full name
+          example: Laura Gómez Pérez
+          minLength: 1
+        dni:
+          type: string
+          description: DNI (unique, 8 digits and a capital letter)
+          example: 12345678Z
+          pattern: ^[0-9]{8}[A-Z]$
+        email:
+          type: string
+          description: Email
+          example: laura.gomez@almacen.es
+          format: email
+        position:
+          type: string
+          description: Job position
+          example: Mozo de almacén
+        salary:
+          type: number
+          format: float
+          description: Gross monthly salary
+          example: 1650.0
+          minimum: 0
+          exclusiveMinimum: true
+        accessLevel:
+          type: integer
+          format: int32
+          description: Access level (1 = operator, 3 = manager)
+          example: 1
+          minimum: 1
+          maximum: 3
+        active:
+          type: boolean
+          description: Whether the employee is active
+          example: true
+        hireDate:
+          type: string
+          format: date
+          description: Hire date (today if not sent)
+          example: '2025-09-01'
     EmployeeOut:
       allOf:
         - type: object
@@ -1249,7 +1558,7 @@ components:
               format: int64
               description: Employee identifier
               example: 1
-        - *id008
+        - *id023
     ProductIn:
       type: object
       required:
@@ -1273,11 +1582,68 @@ components:
           type: string
           description: Unit of measure
           example: CAJA
-          enum:
+          enum: &id049
             - UD
             - CAJA
             - KG
             - M
+        price:
+          type: number
+          format: float
+          description: Unit price
+          example: 12.5
+          minimum: 0
+        stock:
+          type: integer
+          format: int32
+          description: Current stock (it is updated by the movements)
+          example: 40
+          minimum: 0
+        minStock:
+          type: integer
+          format: int32
+          description: Minimum stock
+          example: 10
+          minimum: 0
+        active:
+          type: boolean
+          description: Whether the product is active
+          example: true
+        categoryId:
+          type: integer
+          format: int64
+          description: Category identifier
+          example: 1
+        supplierId:
+          type: integer
+          format: int64
+          description: Supplier identifier
+          example: 1
+        locationId:
+          type: integer
+          format: int64
+          description: Location identifier
+          example: 1
+    ProductPatch:
+      type: object
+      description: All the fields are optional
+      properties:
+        materialCode:
+          type: integer
+          format: int64
+          description: Material code (unique, at least 10 digits)
+          example: 1020300045
+          minimum: 1000000000
+        description:
+          type: string
+          description: Product description
+          example: Tornillo M8x20 cincado cabeza allen
+          minLength: 1
+        unitOfMeasure:
+          type: string
+          description: Unit of measure
+          example: CAJA
+          enum: *id049
         price:
           type: number
           format: float
@@ -1341,7 +1707,7 @@ components:
               type: string
               description: Location code
               example: A01-S03-L2
-        - *id010
+        - *id030
     TechnicalSheetIn:
       type: object
       required:
@@ -1350,6 +1716,66 @@ components:
         - heightCm
         - weightKg
         - productId
+      properties:
+        lengthCm:
+          type: number
+          format: float
+          description: Length in cm
+          example: 30.0
+          minimum: 0
+          exclusiveMinimum: true
+        widthCm:
+          type: number
+          format: float
+          description: Width in cm
+          example: 20.0
+          minimum: 0
+          exclusiveMinimum: true
+        heightCm:
+          type: number
+          format: float
+          description: Height in cm
+          example: 15.0
+          minimum: 0
+          exclusiveMinimum: true
+        weightKg:
+          type: number
+          format: float
+          description: Weight in kg
+          example: 4.2
+          minimum: 0
+          exclusiveMinimum: true
+        color:
+          type: string
+          description: Color
+          example: Plateado
+        material:
+          type: string
+          description: Material
+          example: Acero cincado
+        fragile:
+          type: boolean
+          description: Whether the product is fragile
+          example: false
+        maxStackable:
+          type: integer
+          format: int32
+          description: Maximum number of boxes that can be stacked
+          example: 5
+          minimum: 1
+        revisionDate:
+          type: string
+          format: date
+          description: Date of the last revision of the sheet (today if not sent)
+          example: '2026-12-01'
+        productId:
+          type: integer
+          format: int64
+          description: Product identifier (a product can only have one sheet)
+          example: 1
+    TechnicalSheetPatch:
+      type: object
+      description: All the fields are optional
       properties:
         lengthCm:
           type: number
@@ -1425,7 +1851,7 @@ components:
               type: string
               description: Product description
               example: Tornillo M8x20 cincado cabeza allen
-        - *id012
+        - *id037
     MovementIn:
       type: object
       required:
@@ -1438,10 +1864,50 @@ components:
           type: string
           description: 'Movement type: ENTRY adds, EXIT subtracts and ADJUSTMENT sets the stock'
           example: ENTRY
-          enum:
+          enum: &id050
             - ENTRY
             - EXIT
             - ADJUSTMENT
+        quantity:
+          type: integer
+          format: int32
+          description: Quantity (at least 1 for ENTRY and EXIT; new stock for ADJUSTMENT)
+          example: 20
+          minimum: 0
+        unitPrice:
+          type: number
+          format: float
+          description: Unit price (the product price if not sent)
+          example: 12.5
+          minimum: 0
+        reason:
+          type: string
+          description: Reason or document (delivery note, order...)
+          example: Albarán 2026-1187
+        confirmed:
+          type: boolean
+          description: Whether the movement is confirmed
+          example: true
+        materialCode:
+          type: integer
+          format: int64
+          description: Material code of the product (for example, read from its label)
+          example: 1020300045
+          minimum: 1000000000
+        employeeId:
+          type: integer
+          format: int64
+          description: Identifier of the employee who records the movement
+          example: 1
+    MovementPatch:
+      type: object
+      description: All the fields are optional
+      properties:
+        type:
+          type: string
+          description: 'Movement type: ENTRY adds, EXIT subtracts and ADJUSTMENT sets the stock'
+          example: ENTRY
+          enum: *id050
         quantity:
           type: integer
           format: int32
@@ -1505,7 +1971,7 @@ components:
               type: string
               description: Employee name
               example: Laura Gómez Pérez
-        - *id014
+        - *id044
     ErrorResponse:
       type: object
       properties:

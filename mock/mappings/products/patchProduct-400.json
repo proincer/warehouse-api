@@ -1,0 +1,22 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "/products/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.materialCode",
+          "equalTo": ""
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "products/productValidationError.json"
+  }
+}

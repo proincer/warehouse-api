@@ -2,6 +2,7 @@ package com.svalero.warehouse.controller;
 
 import com.svalero.warehouse.dto.SupplierInDto;
 import com.svalero.warehouse.dto.SupplierOutDto;
+import com.svalero.warehouse.dto.SupplierPatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.SupplierNotFoundException;
 import com.svalero.warehouse.service.SupplierService;
@@ -54,6 +55,15 @@ public class SupplierController {
         logger.info("PUT /suppliers/{}", supplierId);
         SupplierOutDto updatedSupplier = supplierService.updateSupplier(supplierId, supplierInDto);
         return new ResponseEntity<>(updatedSupplier, HttpStatus.OK);
+    }
+
+    @PatchMapping("/suppliers/{supplierId}")
+    public ResponseEntity<SupplierOutDto> patchSupplier(@PathVariable long supplierId,
+            @Valid @RequestBody SupplierPatchDto supplierPatchDto)
+            throws SupplierNotFoundException, ConflictException {
+        logger.info("PATCH /suppliers/{} ({})", supplierId, supplierPatchDto);
+        SupplierOutDto patchedSupplier = supplierService.patchSupplier(supplierId, supplierPatchDto);
+        return new ResponseEntity<>(patchedSupplier, HttpStatus.OK);
     }
 
     @DeleteMapping("/suppliers/{supplierId}")

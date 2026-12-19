@@ -5,6 +5,7 @@ import com.svalero.warehouse.domain.Movement;
 import com.svalero.warehouse.domain.Product;
 import com.svalero.warehouse.dto.MovementInDto;
 import com.svalero.warehouse.dto.MovementOutDto;
+import com.svalero.warehouse.dto.MovementPatchDto;
 import com.svalero.warehouse.exception.BadRequestException;
 import com.svalero.warehouse.exception.EmployeeNotFoundException;
 import com.svalero.warehouse.exception.MovementNotFoundException;
@@ -102,6 +103,30 @@ public class MovementService {
         Movement updatedMovement = movementRepository.save(movement);
 
         return toOutDto(updatedMovement);
+    }
+
+    // Igual que el PUT: modificar un movimiento NO recalcula el stock
+    public MovementOutDto patchMovement(long movementId, MovementPatchDto movementPatchDto)
+            throws MovementNotFoundException, ProductNotFoundException, EmployeeNotFoundException {
+        Movement movement = movementRepository.findById(movementId)
+                .orElseThrow(MovementNotFoundException::new);
+
+        if (movementPatchDto.getMaterialCode() != null) {
+            movement.setProduct(productRepository.findByMaterialCode(movementPatchDto.getMaterialCode())
+                    .orElseThrow(ProductNotFoundException::new));
+        }
+        if (movementPatchDto.getEmployeeId() != null) {
+            movement.setEmployee(employeeRepository.findById(movementPatchDto.getEmployeeId())
+                    .orElseThrow(EmployeeNotFoundException::new));
+        }
+        if (movementPatchDto.getType() != null) movement.setType(movementPatchDto.getType());
+        if (movementPatchDto.getQuantity() != null) movement.setQuantity(movementPatchDto.getQuantity());
+        if (movementPatchDto.getUnitPrice() != null) movement.setUnitPrice(movementPatchDto.getUnitPrice());
+        if (movementPatchDto.getReason() != null) movement.setReason(movementPatchDto.getReason());
+        if (movementPatchDto.getConfirmed() != null) movement.setConfirmed(movementPatchDto.getConfirmed());
+        Movement patchedMovement = movementRepository.save(movement);
+
+        return toOutDto(patchedMovement);
     }
 
     // Borrar un movimiento tampoco recalcula el stock

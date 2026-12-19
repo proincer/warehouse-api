@@ -2,6 +2,7 @@ package com.svalero.warehouse.controller;
 
 import com.svalero.warehouse.dto.EmployeeInDto;
 import com.svalero.warehouse.dto.EmployeeOutDto;
+import com.svalero.warehouse.dto.EmployeePatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.EmployeeNotFoundException;
 import com.svalero.warehouse.service.EmployeeService;
@@ -54,6 +55,15 @@ public class EmployeeController {
         logger.info("PUT /employees/{}", employeeId);
         EmployeeOutDto updatedEmployee = employeeService.updateEmployee(employeeId, employeeInDto);
         return new ResponseEntity<>(updatedEmployee, HttpStatus.OK);
+    }
+
+    @PatchMapping("/employees/{employeeId}")
+    public ResponseEntity<EmployeeOutDto> patchEmployee(@PathVariable long employeeId,
+            @Valid @RequestBody EmployeePatchDto employeePatchDto)
+            throws EmployeeNotFoundException, ConflictException {
+        logger.info("PATCH /employees/{} ({})", employeeId, employeePatchDto);
+        EmployeeOutDto patchedEmployee = employeeService.patchEmployee(employeeId, employeePatchDto);
+        return new ResponseEntity<>(patchedEmployee, HttpStatus.OK);
     }
 
     @DeleteMapping("/employees/{employeeId}")

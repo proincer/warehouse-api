@@ -1,0 +1,14 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "url": "/movements/99"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "movements/movementNotFound.json"
+  }
+}

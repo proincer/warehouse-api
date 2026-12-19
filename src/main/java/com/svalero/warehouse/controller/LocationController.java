@@ -2,6 +2,7 @@ package com.svalero.warehouse.controller;
 
 import com.svalero.warehouse.dto.LocationInDto;
 import com.svalero.warehouse.dto.LocationOutDto;
+import com.svalero.warehouse.dto.LocationPatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.LocationNotFoundException;
 import com.svalero.warehouse.service.LocationService;
@@ -54,6 +55,15 @@ public class LocationController {
         logger.info("PUT /locations/{}", locationId);
         LocationOutDto updatedLocation = locationService.updateLocation(locationId, locationInDto);
         return new ResponseEntity<>(updatedLocation, HttpStatus.OK);
+    }
+
+    @PatchMapping("/locations/{locationId}")
+    public ResponseEntity<LocationOutDto> patchLocation(@PathVariable long locationId,
+            @Valid @RequestBody LocationPatchDto locationPatchDto)
+            throws LocationNotFoundException, ConflictException {
+        logger.info("PATCH /locations/{} ({})", locationId, locationPatchDto);
+        LocationOutDto patchedLocation = locationService.patchLocation(locationId, locationPatchDto);
+        return new ResponseEntity<>(patchedLocation, HttpStatus.OK);
     }
 
     @DeleteMapping("/locations/{locationId}")

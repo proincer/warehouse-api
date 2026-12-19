@@ -3,6 +3,7 @@ package com.svalero.warehouse.service;
 import com.svalero.warehouse.domain.Category;
 import com.svalero.warehouse.dto.CategoryInDto;
 import com.svalero.warehouse.dto.CategoryOutDto;
+import com.svalero.warehouse.dto.CategoryPatchDto;
 import com.svalero.warehouse.exception.CategoryNotFoundException;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.repository.CategoryRepository;
@@ -62,6 +63,22 @@ public class CategoryService {
         Category updatedCategory = categoryRepository.save(category);
 
         return modelMapper.map(updatedCategory, CategoryOutDto.class);
+    }
+
+    public CategoryOutDto patchCategory(long categoryId, CategoryPatchDto categoryPatchDto)
+            throws CategoryNotFoundException, ConflictException {
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(CategoryNotFoundException::new);
+
+        if (categoryPatchDto.getName() != null
+                && categoryRepository.existsByNameAndIdNot(categoryPatchDto.getName(), categoryId)) {
+            throw new ConflictException("A category with that name already exists");
+        }
+
+        modelMapper.map(categoryPatchDto, category);
+        Category patchedCategory = categoryRepository.save(category);
+
+        return modelMapper.map(patchedCategory, CategoryOutDto.class);
     }
 
     public void deleteCategory(long categoryId) throws CategoryNotFoundException, ConflictException {

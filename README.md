@@ -89,7 +89,7 @@ Cada carpeta crea sus propios datos, los prueba y los borra al final, así que l
 
 ## Endpoints
 
-Todas las entidades tienen las cinco operaciones CRUD:
+Todas las entidades tienen las operaciones CRUD y, además, PATCH para modificar solo algunos atributos:
 
 | Método | Ruta | Respuestas |
 |---|---|---|
@@ -97,9 +97,12 @@ Todas las entidades tienen las cinco operaciones CRUD:
 | GET | `/{recurso}/{id}` | 200, 400, 404, 500 |
 | POST | `/{recurso}` | 201, 400, 404\*, 409, 500 |
 | PUT | `/{recurso}/{id}` | 200, 400, 404, 409, 500 |
+| PATCH | `/{recurso}/{id}` (solo los campos que cambian) | 200, 400, 404, 409, 500 |
 | DELETE | `/{recurso}/{id}` | 204, 400, 404, 409, 500 |
 
 \* 404 cuando una entidad relacionada indicada en el cuerpo no existe.
+
+En el PATCH solo se envían los campos que se quieren cambiar (por ejemplo `{"price": 13.5}`); los que no se envían conservan su valor, y se aplican las mismas validaciones que en el POST y el PUT.
 
 | Recurso | Filtros (GET) |
 |---|---|

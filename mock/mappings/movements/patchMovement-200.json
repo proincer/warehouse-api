@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "PATCH",
+    "url": "/movements/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "movements/patchMovement-200.json"
+  }
+}
