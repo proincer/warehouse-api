@@ -1,0 +1,22 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "url": "/technical-sheets",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.productId",
+          "absent": true
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "technical-sheets/technicalSheetValidationError.json"
+  }
+}

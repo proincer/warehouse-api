@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "lengthCm": 30.0,
+  "widthCm": 20.0,
+  "heightCm": 15.0,
+  "weightKg": 4.4,
+  "color": "Plateado",
+  "material": "Acero cincado",
+  "fragile": false,
+  "maxStackable": 4,
+  "revisionDate": "2026-12-01",
+  "productId": 1,
+  "materialCode": 1020300045,
+  "productDescription": "Tornillo M8x20 cincado cabeza allen"
+}
