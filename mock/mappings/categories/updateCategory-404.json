@@ -1,0 +1,14 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "url": "/categories/99"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "categories/categoryNotFound.json"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "A category with that name already exists",
+  "errors": {}
+}
