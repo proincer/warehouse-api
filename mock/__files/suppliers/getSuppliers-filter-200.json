@@ -8,7 +8,9 @@
     "rating": 4.5,
     "deliveryDays": 3,
     "active": true,
-    "registrationDate": "2026-12-07"
+    "registrationDate": "2026-12-07",
+    "latitude": 41.6488,
+    "longitude": -0.8891
   },
   {
     "id": 2,
@@ -19,6 +21,8 @@
     "rating": 3.8,
     "deliveryDays": 5,
     "active": true,
-    "registrationDate": "2026-12-07"
+    "registrationDate": "2026-12-07",
+    "latitude": 41.6563,
+    "longitude": -0.8773
   }
 ]

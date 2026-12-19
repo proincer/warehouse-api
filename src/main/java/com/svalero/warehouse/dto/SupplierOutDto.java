@@ -20,4 +20,6 @@ public class SupplierOutDto {
     private int deliveryDays;
     private boolean active;
     private LocalDate registrationDate;
+    private Double latitude;
+    private Double longitude;
 }

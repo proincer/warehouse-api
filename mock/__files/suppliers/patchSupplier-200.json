@@ -7,5 +7,7 @@
   "rating": 4.8,
   "deliveryDays": 2,
   "active": true,
-  "registrationDate": "2026-12-07"
+  "registrationDate": "2026-12-07",
+  "latitude": 41.6488,
+  "longitude": -0.8891
 }

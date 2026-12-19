@@ -1264,6 +1264,8 @@
                   "    pm.expect(json.supplierCode).to.eql(pm.collectionVariables.get(\"supplierCode\"));",
                   "    pm.expect(json.deliveryDays).to.eql(3);",
                   "    pm.expect(json.registrationDate).to.be.a(\"string\");",
+                  "    pm.expect(json.latitude).to.eql(41.6488);",
+                  "    pm.expect(json.longitude).to.eql(-0.8891);",
                   "});",
                   "pm.collectionVariables.set(\"supplierId\", pm.response.json().id);"
                 ]
@@ -1289,7 +1291,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\",\n  \"name\": \"{{supplierName}}\",\n  \"email\": \"pedidos@proveedor-test.es\",\n  \"phone\": \"976123456\",\n  \"rating\": 4.5,\n  \"deliveryDays\": 3,\n  \"active\": true\n}",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\",\n  \"name\": \"{{supplierName}}\",\n  \"email\": \"pedidos@proveedor-test.es\",\n  \"phone\": \"976123456\",\n  \"rating\": 4.5,\n  \"deliveryDays\": 3,\n  \"active\": true,\n  \"latitude\": 41.6488,\n  \"longitude\": -0.8891\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1700,6 +1702,7 @@
                   "    pm.expect(json.rating).to.eql(4.8);",
                   "    pm.expect(json.deliveryDays).to.eql(2);",
                   "    pm.expect(json.phone).to.eql(\"976123456\");",
+                  "    pm.expect(json.latitude).to.eql(41.6488);",
                   "});"
                 ]
               }
@@ -1944,7 +1947,112 @@
           "response": []
         },
         {
-          "name": "16. Patch supplier that does not exist (404)",
+          "name": "16. Patch supplier coordinates (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only the coordinates have changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.latitude).to.eql(41.6563);",
+                  "    pm.expect(json.longitude).to.eql(-0.8773);",
+                  "    pm.expect(json.rating).to.eql(2.5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 41.6563,\n  \"longitude\": -0.8773\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Patch supplier with invalid coordinates (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include latitude and longitude\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"latitude\");",
+                  "    pm.expect(json.errors).to.have.property(\"longitude\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 100,\n  \"longitude\": -200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18. Patch supplier that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -1994,7 +2102,7 @@
           "response": []
         },
         {
-          "name": "17. Create second supplier (201)",
+          "name": "19. Create second supplier (201)",
           "event": [
             {
               "listen": "test",
@@ -2039,7 +2147,7 @@
           "response": []
         },
         {
-          "name": "18. Update second supplier with the first code (409)",
+          "name": "20. Update second supplier with the first code (409)",
           "event": [
             {
               "listen": "test",
@@ -2089,7 +2197,7 @@
           "response": []
         },
         {
-          "name": "19. Patch second supplier with the first code (409)",
+          "name": "21. Patch second supplier with the first code (409)",
           "event": [
             {
               "listen": "test",
@@ -2139,7 +2247,7 @@
           "response": []
         },
         {
-          "name": "20. Delete second supplier (204)",
+          "name": "22. Delete second supplier (204)",
           "event": [
             {
               "listen": "test",
@@ -2170,7 +2278,7 @@
           "response": []
         },
         {
-          "name": "21. Delete supplier (204)",
+          "name": "23. Delete supplier (204)",
           "event": [
             {
               "listen": "test",
@@ -2201,7 +2309,7 @@
           "response": []
         },
         {
-          "name": "22. Delete supplier again: does not exist (404)",
+          "name": "24. Delete supplier again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -2237,7 +2345,7 @@
           "response": []
         },
         {
-          "name": "23. Delete supplier with invalid id (400)",
+          "name": "25. Delete supplier with invalid id (400)",
           "event": [
             {
               "listen": "test",
