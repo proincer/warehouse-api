@@ -1,0 +1,11 @@
+{
+  "id": 4,
+  "code": "A02-S01-L2",
+  "aisle": 2,
+  "shelf": 1,
+  "level": 2,
+  "maxLoadKg": 600.0,
+  "maxHeightCm": 60.0,
+  "available": true,
+  "revisionDate": "2026-12-07"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "code": "A01-S03-L2",
+    "aisle": 1,
+    "shelf": 3,
+    "level": 2,
+    "maxLoadKg": 500.0,
+    "maxHeightCm": 50.0,
+    "available": true,
+    "revisionDate": "2026-11-15"
+  },
+  {
+    "id": 2,
+    "code": "A01-S03-L3",
+    "aisle": 1,
+    "shelf": 3,
+    "level": 3,
+    "maxLoadKg": 300.0,
+    "maxHeightCm": 40.0,
+    "available": true,
+    "revisionDate": "2026-11-15"
+  }
+]

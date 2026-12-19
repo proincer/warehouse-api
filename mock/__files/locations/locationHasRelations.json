@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "The location has products and cannot be deleted",
+  "errors": {}
+}
