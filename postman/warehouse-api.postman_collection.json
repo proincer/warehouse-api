@@ -4769,6 +4769,1286 @@
       ]
     },
     {
+      "name": "TechnicalSheets",
+      "item": [
+        {
+          "name": "01. [Setup] Create category",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"runId\", Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"tsCategoryId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TechnicalSheets category {{runId}}\",\n  \"code\": \"TSH\",\n  \"priority\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02. [Setup] Create supplier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"tsSupplierId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"TSSU{{runId}}\",\n  \"name\": \"TechnicalSheets supplier {{runId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03. [Setup] Create location",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const aisle = 50 + Math.floor(Math.random() * 50);",
+                  "const shelf = 10 + Math.floor(Math.random() * 90);",
+                  "pm.collectionVariables.set(\"tsLocAisle\", aisle);",
+                  "pm.collectionVariables.set(\"tsLocShelf\", shelf);",
+                  "pm.collectionVariables.set(\"tsLocCode\", \"A\" + aisle + \"-S\" + shelf + \"-L1\");",
+                  "pm.collectionVariables.set(\"tsLocCode2\", \"A\" + aisle + \"-S\" + shelf + \"-L2\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"tsLocationId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{tsLocCode}}\",\n  \"aisle\": {{tsLocAisle}},\n  \"shelf\": {{tsLocShelf}},\n  \"level\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04. [Setup] Create product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"tsProductId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"materialCode\": {{runId}},\n  \"description\": \"TechnicalSheets product {{runId}}\",\n  \"categoryId\": {{tsCategoryId}},\n  \"supplierId\": {{tsSupplierId}},\n  \"locationId\": {{tsLocationId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05. [Setup] Create second product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"tsProductId2\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"materialCode\": {{runId}}2,\n  \"description\": \"TechnicalSheets product {{runId}} B\",\n  \"categoryId\": {{tsCategoryId}},\n  \"supplierId\": {{tsSupplierId}},\n  \"locationId\": {{tsLocationId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06. Create technical sheet (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Response has the sheet and its product\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.id).to.be.a(\"number\");",
+                  "    pm.expect(json.productId).to.eql(pm.collectionVariables.get(\"tsProductId\"));",
+                  "    pm.expect(json.materialCode).to.eql(pm.collectionVariables.get(\"runId\"));",
+                  "    pm.expect(json.revisionDate).to.be.a(\"string\");",
+                  "});",
+                  "pm.collectionVariables.set(\"technicalSheetId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.2,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 5,\n  \"productId\": {{tsProductId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07. Create a second sheet for the same product (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already has a technical sheet\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.2,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 5,\n  \"productId\": {{tsProductId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08. Create technical sheet with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include weightKg, lengthCm and productId\", function () {",
+                  "    const json = pm.response.json();",
+                  "    [\"weightKg\", \"lengthCm\", \"productId\"].forEach(field => pm.expect(json.errors).to.have.property(field));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": -1,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09. Create technical sheet with malformed JSON (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"Malformed\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10. Create technical sheet for a product that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Product not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.2,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 5,\n  \"productId\": {{notFoundId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11. Get all (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The list contains the created item\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"array\");",
+                  "    pm.expect(json.map(item => item.id)).to.include(pm.collectionVariables.get(\"technicalSheetId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12. Filter (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"All the results match the filters\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.length).to.be.above(0);",
+                  "    json.forEach(item => {",
+                  "        pm.expect(item.material).to.include(\"Test material\");",
+                  "        pm.expect(item.fragile).to.eql(true);",
+                  "        pm.expect(item.color).to.include(\"Plate\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets?material=Test material {{runId}}&fragile=true&color=Plate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ],
+              "query": [
+                {
+                  "key": "material",
+                  "value": "Test material {{runId}}"
+                },
+                {
+                  "key": "fragile",
+                  "value": "true"
+                },
+                {
+                  "key": "color",
+                  "value": "Plate"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13. Filter with invalid value (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"fragile\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets?fragile=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ],
+              "query": [
+                {
+                  "key": "fragile",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14. Get by id (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"It is the created item\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.id).to.eql(pm.collectionVariables.get(\"technicalSheetId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. Get by id that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Technical sheet not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{notFoundId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16. Get by invalid id (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Update technical sheet (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Sheet has been modified\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.weightKg).to.eql(4.4);",
+                  "    pm.expect(json.maxStackable).to.eql(4);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.4,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 4,\n  \"productId\": {{tsProductId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18. Update technical sheet with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include maxStackable\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"maxStackable\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.2,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 0,\n  \"productId\": {{tsProductId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19. Update technical sheet that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Technical sheet not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.2,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 5,\n  \"productId\": {{tsProductId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20. Create sheet for the second product (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"secondTechnicalSheetId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.2,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 5,\n  \"productId\": {{tsProductId2}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21. Move second sheet to the first product (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already has a technical sheet\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{secondTechnicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{secondTechnicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lengthCm\": 30.0,\n  \"widthCm\": 20.0,\n  \"heightCm\": 15.0,\n  \"weightKg\": 4.2,\n  \"color\": \"Plateado\",\n  \"material\": \"Test material {{runId}}\",\n  \"fragile\": true,\n  \"maxStackable\": 5,\n  \"productId\": {{tsProductId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22. Delete technical sheet (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{secondTechnicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{secondTechnicalSheetId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23. Delete technical sheet again: does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Technical sheet not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{secondTechnicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{secondTechnicalSheetId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "24. Delete technical sheet with invalid id (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "25. Delete product that has a technical sheet (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{tsProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{tsProductId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "26. Its technical sheet has been deleted too (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Technical sheet not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "27. [Setup] Delete second product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{tsProductId2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{tsProductId2}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "28. [Setup] Delete category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{tsCategoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{tsCategoryId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "29. [Setup] Delete supplier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{tsSupplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{tsSupplierId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "30. [Setup] Delete location",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/locations/{{tsLocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "{{tsLocationId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "General",
       "item": [
         {

@@ -1,0 +1,15 @@
+{
+  "id": 4,
+  "lengthCm": 25.0,
+  "widthCm": 20.0,
+  "heightCm": 10.0,
+  "weightKg": 1.8,
+  "color": "Plateado",
+  "material": "Acero cincado",
+  "fragile": false,
+  "maxStackable": 8,
+  "revisionDate": "2026-12-07",
+  "productId": 4,
+  "materialCode": 1020300047,
+  "productDescription": "Arandela plana M8 cincada"
+}

@@ -11,8 +11,10 @@ import com.svalero.warehouse.repository.CategoryRepository;
 import com.svalero.warehouse.repository.LocationRepository;
 import com.svalero.warehouse.repository.ProductRepository;
 import com.svalero.warehouse.repository.SupplierRepository;
+import com.svalero.warehouse.repository.TechnicalSheetRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -28,6 +30,8 @@ public class ProductService {
     private SupplierRepository supplierRepository;
     @Autowired
     private LocationRepository locationRepository;
+    @Autowired
+    private TechnicalSheetRepository technicalSheetRepository;
 
     public List<ProductOutDto> getProducts(String description, Long categoryId, Boolean active) {
         List<Product> products = productRepository.findByFilters(description, categoryId, active);
@@ -72,9 +76,13 @@ public class ProductService {
         return toOutDto(updatedProduct);
     }
 
+    @Transactional
     public void deleteProduct(long productId) throws ProductNotFoundException {
         Product product = productRepository.findById(productId)
                 .orElseThrow(ProductNotFoundException::new);
+        // Su ficha técnica no tiene sentido sin el producto: se borra con él
+        technicalSheetRepository.findByProductId(productId)
+                .ifPresent(technicalSheet -> technicalSheetRepository.delete(technicalSheet));
         productRepository.delete(product);
     }
 

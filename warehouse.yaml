@@ -19,6 +19,8 @@ tags:
     description: Warehouse employees
   - name: Products
     description: Products stored in the warehouse
+  - name: TechnicalSheets
+    description: Technical sheets (dimensions and handling) of the products
 paths:
   /categories:
     get:
@@ -682,6 +684,137 @@ paths:
           $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
+  /technical-sheets:
+    get:
+      tags:
+        - TechnicalSheets
+      summary: Returns the list of technical sheets
+      description: Returns all technical sheets. The list can be filtered by fragile, material and color.
+      operationId: getTechnicalSheets
+      parameters:
+        - name: fragile
+          in: query
+          required: false
+          description: Whether the product is fragile
+          schema:
+            type: boolean
+          example: false
+        - name: material
+          in: query
+          required: false
+          description: Material (or part of it)
+          schema:
+            type: string
+          example: Acero
+        - name: color
+          in: query
+          required: false
+          description: Color (or part of it)
+          schema:
+            type: string
+          example: Plate
+      responses:
+        '200':
+          description: List of technical sheets (empty if there are no results)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: &id011
+                  $ref: '#/components/schemas/TechnicalSheetOut'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags:
+        - TechnicalSheets
+      summary: Registers a new technical sheet
+      description: Registers the technical sheet of a product. The product must exist (404) and must not have a sheet yet
+        (409).
+      operationId: addTechnicalSheet
+      requestBody:
+        required: true
+        description: Technical sheet details
+        content:
+          application/json:
+            schema: &id012
+              $ref: '#/components/schemas/TechnicalSheetIn'
+      responses:
+        '201':
+          description: The technical sheet has been registered
+          content:
+            application/json:
+              schema: *id011
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /technical-sheets/{technicalSheetId}:
+    parameters:
+      - $ref: '#/components/parameters/TechnicalSheetId'
+    get:
+      tags:
+        - TechnicalSheets
+      summary: Returns a technical sheet
+      operationId: getTechnicalSheet
+      responses:
+        '200':
+          description: The technical sheet
+          content:
+            application/json:
+              schema: *id011
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - TechnicalSheets
+      summary: Modifies a technical sheet
+      description: Replaces the editable fields of a technical sheet
+      operationId: updateTechnicalSheet
+      requestBody:
+        required: true
+        description: New technical sheet details
+        content:
+          application/json:
+            schema: *id012
+      responses:
+        '200':
+          description: The technical sheet has been modified
+          content:
+            application/json:
+              schema: *id011
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - TechnicalSheets
+      summary: Deletes a technical sheet
+      description: Deletes a technical sheet.
+      operationId: deleteTechnicalSheet
+      responses:
+        '204':
+          description: The technical sheet has been deleted
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
 components:
   parameters:
     CategoryId:
@@ -725,6 +858,15 @@ components:
       in: path
       required: true
       description: Product identifier
+      schema:
+        type: integer
+        format: int64
+      example: 1
+    TechnicalSheetId:
+      name: technicalSheetId
+      in: path
+      required: true
+      description: Technical sheet identifier
       schema:
         type: integer
         format: int64
@@ -1055,6 +1197,90 @@ components:
               description: Location code
               example: A01-S03-L2
         - *id010
+    TechnicalSheetIn:
+      type: object
+      required:
+        - lengthCm
+        - widthCm
+        - heightCm
+        - weightKg
+        - productId
+      properties:
+        lengthCm:
+          type: number
+          format: float
+          description: Length in cm
+          example: 30.0
+          minimum: 0
+          exclusiveMinimum: true
+        widthCm:
+          type: number
+          format: float
+          description: Width in cm
+          example: 20.0
+          minimum: 0
+          exclusiveMinimum: true
+        heightCm:
+          type: number
+          format: float
+          description: Height in cm
+          example: 15.0
+          minimum: 0
+          exclusiveMinimum: true
+        weightKg:
+          type: number
+          format: float
+          description: Weight in kg
+          example: 4.2
+          minimum: 0
+          exclusiveMinimum: true
+        color:
+          type: string
+          description: Color
+          example: Plateado
+        material:
+          type: string
+          description: Material
+          example: Acero cincado
+        fragile:
+          type: boolean
+          description: Whether the product is fragile
+          example: false
+        maxStackable:
+          type: integer
+          format: int32
+          description: Maximum number of boxes that can be stacked
+          example: 5
+          minimum: 1
+        revisionDate:
+          type: string
+          format: date
+          description: Date of the last revision of the sheet (today if not sent)
+          example: '2026-12-01'
+        productId:
+          type: integer
+          format: int64
+          description: Product identifier (a product can only have one sheet)
+          example: 1
+    TechnicalSheetOut:
+      allOf:
+        - type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              description: Technical sheet identifier
+              example: 1
+            materialCode:
+              type: integer
+              format: int64
+              description: Material code of the product
+              example: 1020300045
+            productDescription:
+              type: string
+              description: Product description
+              example: Tornillo M8x20 cincado cabeza allen
+        - *id012
     ErrorResponse:
       type: object
       properties:
