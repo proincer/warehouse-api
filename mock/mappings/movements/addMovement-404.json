@@ -1,0 +1,19 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "url": "/movements",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.materialCode == 9999999999)]"
+      }
+    ]
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "movements/movementReference404.json"
+  }
+}

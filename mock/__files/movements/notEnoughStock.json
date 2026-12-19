@@ -1,0 +1,5 @@
+{
+  "errorCode": 400,
+  "errorMessage": "Not enough stock: the product has 40 units",
+  "errors": {}
+}
