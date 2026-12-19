@@ -57,7 +57,8 @@ public class CategoryController {
     }
 
     @DeleteMapping("/categories/{categoryId}")
-    public ResponseEntity<Void> deleteCategory(@PathVariable long categoryId) throws CategoryNotFoundException {
+    public ResponseEntity<Void> deleteCategory(@PathVariable long categoryId)
+            throws CategoryNotFoundException, ConflictException {
         logger.info("DELETE /categories/{}", categoryId);
         categoryService.deleteCategory(categoryId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

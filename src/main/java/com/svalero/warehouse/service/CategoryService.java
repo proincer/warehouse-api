@@ -6,6 +6,7 @@ import com.svalero.warehouse.dto.CategoryOutDto;
 import com.svalero.warehouse.exception.CategoryNotFoundException;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.repository.CategoryRepository;
+import com.svalero.warehouse.repository.ProductRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,8 @@ public class CategoryService {
 
     @Autowired
     private CategoryRepository categoryRepository;
+    @Autowired
+    private ProductRepository productRepository;
     @Autowired
     private ModelMapper modelMapper;
 
@@ -61,10 +64,12 @@ public class CategoryService {
         return modelMapper.map(updatedCategory, CategoryOutDto.class);
     }
 
-    public void deleteCategory(long categoryId) throws CategoryNotFoundException {
+    public void deleteCategory(long categoryId) throws CategoryNotFoundException, ConflictException {
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(CategoryNotFoundException::new);
-        // TODO: cuando exista Product, lanzar ConflictException si la categoría tiene productos
+        if (productRepository.existsByCategoryId(categoryId)) {
+            throw new ConflictException("The category has products and cannot be deleted");
+        }
         categoryRepository.delete(category);
     }
 }

@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "PUT",
+    "url": "/products/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "products/updateProduct-200.json"
+  }
+}

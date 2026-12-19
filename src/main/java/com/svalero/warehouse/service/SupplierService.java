@@ -6,6 +6,7 @@ import com.svalero.warehouse.dto.SupplierOutDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.SupplierNotFoundException;
 import com.svalero.warehouse.repository.SupplierRepository;
+import com.svalero.warehouse.repository.ProductRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,8 @@ public class SupplierService {
 
     @Autowired
     private SupplierRepository supplierRepository;
+    @Autowired
+    private ProductRepository productRepository;
     @Autowired
     private ModelMapper modelMapper;
 
@@ -61,9 +64,12 @@ public class SupplierService {
         return modelMapper.map(updatedSupplier, SupplierOutDto.class);
     }
 
-    public void deleteSupplier(long supplierId) throws SupplierNotFoundException {
+    public void deleteSupplier(long supplierId) throws SupplierNotFoundException, ConflictException {
         Supplier supplier = supplierRepository.findById(supplierId)
                 .orElseThrow(SupplierNotFoundException::new);
+        if (productRepository.existsBySupplierId(supplierId)) {
+            throw new ConflictException("The supplier has products and cannot be deleted");
+        }
         supplierRepository.delete(supplier);
     }
 }

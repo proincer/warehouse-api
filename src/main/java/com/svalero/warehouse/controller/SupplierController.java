@@ -57,7 +57,8 @@ public class SupplierController {
     }
 
     @DeleteMapping("/suppliers/{supplierId}")
-    public ResponseEntity<Void> deleteSupplier(@PathVariable long supplierId) throws SupplierNotFoundException {
+    public ResponseEntity<Void> deleteSupplier(@PathVariable long supplierId)
+            throws SupplierNotFoundException, ConflictException {
         logger.info("DELETE /suppliers/{}", supplierId);
         supplierService.deleteSupplier(supplierId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

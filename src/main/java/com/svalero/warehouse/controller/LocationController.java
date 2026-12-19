@@ -57,7 +57,8 @@ public class LocationController {
     }
 
     @DeleteMapping("/locations/{locationId}")
-    public ResponseEntity<Void> deleteLocation(@PathVariable long locationId) throws LocationNotFoundException {
+    public ResponseEntity<Void> deleteLocation(@PathVariable long locationId)
+            throws LocationNotFoundException, ConflictException {
         logger.info("DELETE /locations/{}", locationId);
         locationService.deleteLocation(locationId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
