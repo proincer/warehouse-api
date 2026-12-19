@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "PUT",
+    "url": "/movements/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "movements/updateMovement-200.json"
+  }
+}

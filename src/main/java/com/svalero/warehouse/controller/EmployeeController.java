@@ -57,7 +57,8 @@ public class EmployeeController {
     }
 
     @DeleteMapping("/employees/{employeeId}")
-    public ResponseEntity<Void> deleteEmployee(@PathVariable long employeeId) throws EmployeeNotFoundException {
+    public ResponseEntity<Void> deleteEmployee(@PathVariable long employeeId)
+            throws EmployeeNotFoundException, ConflictException {
         logger.info("DELETE /employees/{}", employeeId);
         employeeService.deleteEmployee(employeeId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

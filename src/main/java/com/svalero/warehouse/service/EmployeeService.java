@@ -6,6 +6,7 @@ import com.svalero.warehouse.dto.EmployeeOutDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.EmployeeNotFoundException;
 import com.svalero.warehouse.repository.EmployeeRepository;
+import com.svalero.warehouse.repository.MovementRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,8 @@ public class EmployeeService {
 
     @Autowired
     private EmployeeRepository employeeRepository;
+    @Autowired
+    private MovementRepository movementRepository;
     @Autowired
     private ModelMapper modelMapper;
 
@@ -63,9 +66,12 @@ public class EmployeeService {
         return modelMapper.map(updatedEmployee, EmployeeOutDto.class);
     }
 
-    public void deleteEmployee(long employeeId) throws EmployeeNotFoundException {
+    public void deleteEmployee(long employeeId) throws EmployeeNotFoundException, ConflictException {
         Employee employee = employeeRepository.findById(employeeId)
                 .orElseThrow(EmployeeNotFoundException::new);
+        if (movementRepository.existsByEmployeeId(employeeId)) {
+            throw new ConflictException("The employee has movements and cannot be deleted");
+        }
         employeeRepository.delete(employee);
     }
 }

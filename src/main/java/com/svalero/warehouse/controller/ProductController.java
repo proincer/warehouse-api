@@ -57,7 +57,8 @@ public class ProductController {
     }
 
     @DeleteMapping("/products/{productId}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable long productId) throws ProductNotFoundException {
+    public ResponseEntity<Void> deleteProduct(@PathVariable long productId)
+            throws ProductNotFoundException, ConflictException {
         logger.info("DELETE /products/{}", productId);
         productService.deleteProduct(productId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

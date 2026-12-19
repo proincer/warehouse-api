@@ -9,6 +9,7 @@ import com.svalero.warehouse.dto.ProductOutDto;
 import com.svalero.warehouse.exception.*;
 import com.svalero.warehouse.repository.CategoryRepository;
 import com.svalero.warehouse.repository.LocationRepository;
+import com.svalero.warehouse.repository.MovementRepository;
 import com.svalero.warehouse.repository.ProductRepository;
 import com.svalero.warehouse.repository.SupplierRepository;
 import com.svalero.warehouse.repository.TechnicalSheetRepository;
@@ -32,6 +33,8 @@ public class ProductService {
     private LocationRepository locationRepository;
     @Autowired
     private TechnicalSheetRepository technicalSheetRepository;
+    @Autowired
+    private MovementRepository movementRepository;
 
     public List<ProductOutDto> getProducts(String description, Long categoryId, Boolean active) {
         List<Product> products = productRepository.findByFilters(description, categoryId, active);
@@ -77,9 +80,12 @@ public class ProductService {
     }
 
     @Transactional
-    public void deleteProduct(long productId) throws ProductNotFoundException {
+    public void deleteProduct(long productId) throws ProductNotFoundException, ConflictException {
         Product product = productRepository.findById(productId)
                 .orElseThrow(ProductNotFoundException::new);
+        if (movementRepository.existsByProductId(productId)) {
+            throw new ConflictException("The product has movements and cannot be deleted");
+        }
         // Su ficha técnica no tiene sentido sin el producto: se borra con él
         technicalSheetRepository.findByProductId(productId)
                 .ifPresent(technicalSheet -> technicalSheetRepository.delete(technicalSheet));
