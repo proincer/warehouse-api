@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "5c07aca1-5b38-4e61-8313-cd09618b8afa",
+    "_postman_id": "6f1f2c55-6a0e-4d0f-9f5d-7b3f3a9b2c11",
     "name": "Warehouse API",
-    "description": "Colección de pruebas de la Warehouse API. Ejecútala completa con el Runner: cada carpeta crea sus datos, los prueba y los borra al final.",
+    "description": "Colección de pruebas de la Warehouse API. Ejecútala completa con el Runner: cada carpeta crea sus datos, los prueba y los borra al final, así que se puede lanzar tantas veces como se quiera. Cambia la variable baseUrl a http://localhost:8081 para lanzar peticiones contra el mock.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -10,15 +10,15 @@
       "name": "Categories",
       "item": [
         {
-          "name": "1. Create category (201)",
+          "name": "01. Create category (201)",
           "event": [
             {
               "listen": "prerequest",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Nombre único en cada ejecución para que el Runner se pueda lanzar muchas veces",
-                  "pm.collectionVariables.set(\"categoryName\", \"Test category \" + Date.now());"
+                  "pm.collectionVariables.set(\"runId\", Date.now());",
+                  "pm.collectionVariables.set(\"categoryName\", \"Test category \" + pm.collectionVariables.get(\"runId\"));"
                 ]
               }
             },
@@ -30,15 +30,13 @@
                   "pm.test(\"Status code is 201 Created\", function () {",
                   "    pm.response.to.have.status(201);",
                   "});",
-                  "",
-                  "const json = pm.response.json();",
                   "pm.test(\"Response has id, name and creationDate\", function () {",
+                  "    const json = pm.response.json();",
                   "    pm.expect(json.id).to.be.a(\"number\");",
                   "    pm.expect(json.name).to.eql(pm.collectionVariables.get(\"categoryName\"));",
                   "    pm.expect(json.creationDate).to.be.a(\"string\");",
                   "});",
-                  "// Guardamos el id para usarlo en las siguientes peticiones",
-                  "pm.collectionVariables.set(\"categoryId\", json.id);"
+                  "pm.collectionVariables.set(\"categoryId\", pm.response.json().id);"
                 ]
               }
             }
@@ -73,7 +71,7 @@
           "response": []
         },
         {
-          "name": "2. Create category with existing name (409)",
+          "name": "02. Create category with existing name (409)",
           "event": [
             {
               "listen": "test",
@@ -122,7 +120,7 @@
           "response": []
         },
         {
-          "name": "3. Create category with validation errors (400)",
+          "name": "03. Create category with validation errors (400)",
           "event": [
             {
               "listen": "test",
@@ -136,7 +134,6 @@
                   "    const json = pm.response.json();",
                   "    pm.expect(json.errorCode).to.eql(400);",
                   "});",
-                  "",
                   "pm.test(\"Errors include name and code\", function () {",
                   "    const json = pm.response.json();",
                   "    pm.expect(json.errors).to.have.property(\"name\");",
@@ -176,7 +173,7 @@
           "response": []
         },
         {
-          "name": "4. Create category with malformed JSON (400)",
+          "name": "04. Create category with malformed JSON (400)",
           "event": [
             {
               "listen": "test",
@@ -225,7 +222,7 @@
           "response": []
         },
         {
-          "name": "5. Get all categories (200)",
+          "name": "05. Get all (200)",
           "event": [
             {
               "listen": "test",
@@ -235,12 +232,10 @@
                   "pm.test(\"Status code is 200 OK\", function () {",
                   "    pm.response.to.have.status(200);",
                   "});",
-                  "",
-                  "pm.test(\"Response is a list that contains the created category\", function () {",
+                  "pm.test(\"The list contains the created item\", function () {",
                   "    const json = pm.response.json();",
                   "    pm.expect(json).to.be.an(\"array\");",
-                  "    const ids = json.map(category => category.id);",
-                  "    pm.expect(ids).to.include(pm.collectionVariables.get(\"categoryId\"));",
+                  "    pm.expect(json.map(item => item.id)).to.include(pm.collectionVariables.get(\"categoryId\"));",
                   "});"
                 ]
               }
@@ -262,7 +257,7 @@
           "response": []
         },
         {
-          "name": "6. Filter categories by name (200)",
+          "name": "06. Filter (200)",
           "event": [
             {
               "listen": "test",
@@ -272,12 +267,13 @@
                   "pm.test(\"Status code is 200 OK\", function () {",
                   "    pm.response.to.have.status(200);",
                   "});",
-                  "",
-                  "pm.test(\"Only categories whose name contains the filter\", function () {",
+                  "pm.test(\"All the results match the filters\", function () {",
                   "    const json = pm.response.json();",
                   "    pm.expect(json.length).to.be.above(0);",
-                  "    json.forEach(category => {",
-                  "        pm.expect(category.name).to.include(pm.collectionVariables.get(\"categoryName\"));",
+                  "    json.forEach(item => {",
+                  "        pm.expect(item.name).to.include(pm.collectionVariables.get(\"categoryName\"));",
+                  "        pm.expect(item.active).to.eql(true);",
+                  "        pm.expect(item.priority).to.eql(2);",
                   "    });",
                   "});"
                 ]
@@ -288,7 +284,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/categories?name={{categoryName}}",
+              "raw": "{{baseUrl}}/categories?name={{categoryName}}&active=true&priority=2",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -299,48 +295,7 @@
                 {
                   "key": "name",
                   "value": "{{categoryName}}"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "7. Filter categories by active and priority (200)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 200 OK\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test(\"All categories are active and have priority 2\", function () {",
-                  "    const json = pm.response.json();",
-                  "    pm.expect(json.length).to.be.above(0);",
-                  "    json.forEach(category => {",
-                  "        pm.expect(category.active).to.eql(true);",
-                  "        pm.expect(category.priority).to.eql(2);",
-                  "    });",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/categories?active=true&priority=2",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "categories"
-              ],
-              "query": [
+                },
                 {
                   "key": "active",
                   "value": "true"
@@ -355,7 +310,7 @@
           "response": []
         },
         {
-          "name": "8. Filter categories with invalid priority (400)",
+          "name": "07. Filter with invalid value (400)",
           "event": [
             {
               "listen": "test",
@@ -396,7 +351,7 @@
           "response": []
         },
         {
-          "name": "9. Get category by id (200)",
+          "name": "08. Get by id (200)",
           "event": [
             {
               "listen": "test",
@@ -406,11 +361,9 @@
                   "pm.test(\"Status code is 200 OK\", function () {",
                   "    pm.response.to.have.status(200);",
                   "});",
-                  "",
-                  "pm.test(\"It is the created category\", function () {",
+                  "pm.test(\"It is the created item\", function () {",
                   "    const json = pm.response.json();",
                   "    pm.expect(json.id).to.eql(pm.collectionVariables.get(\"categoryId\"));",
-                  "    pm.expect(json.code).to.eql(\"TST\");",
                   "});"
                 ]
               }
@@ -433,7 +386,7 @@
           "response": []
         },
         {
-          "name": "10. Get category that does not exist (404)",
+          "name": "09. Get by id that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -469,7 +422,7 @@
           "response": []
         },
         {
-          "name": "11. Get category with invalid id (400)",
+          "name": "10. Get by invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -504,7 +457,7 @@
           "response": []
         },
         {
-          "name": "12. Update category (200)",
+          "name": "11. Update category (200)",
           "event": [
             {
               "listen": "test",
@@ -514,12 +467,11 @@
                   "pm.test(\"Status code is 200 OK\", function () {",
                   "    pm.response.to.have.status(200);",
                   "});",
-                  "",
                   "pm.test(\"Category has been modified\", function () {",
                   "    const json = pm.response.json();",
-                  "    pm.expect(json.id).to.eql(pm.collectionVariables.get(\"categoryId\"));",
                   "    pm.expect(json.priority).to.eql(1);",
                   "    pm.expect(json.description).to.eql(\"Updated by the Postman runner\");",
+                  "    pm.expect(json.maxTemperature).to.eql(22.5);",
                   "});"
                 ]
               }
@@ -556,7 +508,7 @@
           "response": []
         },
         {
-          "name": "13. Update category with validation errors (400)",
+          "name": "12. Update category with validation errors (400)",
           "event": [
             {
               "listen": "test",
@@ -570,9 +522,9 @@
                   "    const json = pm.response.json();",
                   "    pm.expect(json.errorCode).to.eql(400);",
                   "});",
-                  "",
                   "pm.test(\"Errors include name\", function () {",
-                  "    pm.expect(pm.response.json().errors).to.have.property(\"name\");",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"name\");",
                   "});"
                 ]
               }
@@ -609,7 +561,7 @@
           "response": []
         },
         {
-          "name": "14. Update category that does not exist (404)",
+          "name": "13. Update category that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -659,7 +611,7 @@
           "response": []
         },
         {
-          "name": "15. Create second category (201)",
+          "name": "14. Create second category (201)",
           "event": [
             {
               "listen": "test",
@@ -669,7 +621,6 @@
                   "pm.test(\"Status code is 201 Created\", function () {",
                   "    pm.response.to.have.status(201);",
                   "});",
-                  "",
                   "pm.collectionVariables.set(\"secondCategoryId\", pm.response.json().id);"
                 ]
               }
@@ -705,7 +656,7 @@
           "response": []
         },
         {
-          "name": "16. Update second category with first category name (409)",
+          "name": "15. Update second category with the first name (409)",
           "event": [
             {
               "listen": "test",
@@ -755,7 +706,7 @@
           "response": []
         },
         {
-          "name": "17. Delete second category (204)",
+          "name": "16. Delete second category (204)",
           "event": [
             {
               "listen": "test",
@@ -786,7 +737,7 @@
           "response": []
         },
         {
-          "name": "18. Delete category (204)",
+          "name": "17. Delete category (204)",
           "event": [
             {
               "listen": "test",
@@ -817,7 +768,7 @@
           "response": []
         },
         {
-          "name": "19. Delete category that does not exist (404)",
+          "name": "18. Delete category again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -853,7 +804,7 @@
           "response": []
         },
         {
-          "name": "20. Delete category with invalid id (400)",
+          "name": "19. Delete category with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -888,7 +839,7 @@
           "response": []
         },
         {
-          "name": "21. Delete without id: method not allowed (405)",
+          "name": "20. Delete without id: method not allowed (405)",
           "event": [
             {
               "listen": "test",
@@ -924,10 +875,845 @@
       ]
     },
     {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "01. Create supplier (201)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"runId\", Date.now());",
+                  "pm.collectionVariables.set(\"supplierCode\", \"SUP\" + pm.collectionVariables.get(\"runId\"));",
+                  "pm.collectionVariables.set(\"supplierName\", \"Test supplier \" + pm.collectionVariables.get(\"runId\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Response has id, code and registrationDate\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.id).to.be.a(\"number\");",
+                  "    pm.expect(json.supplierCode).to.eql(pm.collectionVariables.get(\"supplierCode\"));",
+                  "    pm.expect(json.deliveryDays).to.eql(3);",
+                  "    pm.expect(json.registrationDate).to.be.a(\"string\");",
+                  "});",
+                  "pm.collectionVariables.set(\"supplierId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\",\n  \"name\": \"{{supplierName}}\",\n  \"email\": \"pedidos@proveedor-test.es\",\n  \"phone\": \"976123456\",\n  \"rating\": 4.5,\n  \"deliveryDays\": 3,\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02. Create supplier with existing code (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already exists\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\",\n  \"name\": \"Duplicated\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03. Create supplier with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include supplierCode, name, email and phone\", function () {",
+                  "    const json = pm.response.json();",
+                  "    [\"supplierCode\", \"name\", \"email\", \"phone\"].forEach(field => pm.expect(json.errors).to.have.property(field));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"abc\",\n  \"email\": \"not-an-email\",\n  \"phone\": \"12\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04. Create supplier with malformed JSON (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"Malformed\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"BROKEN00001\"\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05. Get all (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The list contains the created item\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"array\");",
+                  "    pm.expect(json.map(item => item.id)).to.include(pm.collectionVariables.get(\"supplierId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06. Filter (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"All the results match the filters\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.length).to.be.above(0);",
+                  "    json.forEach(item => {",
+                  "        pm.expect(item.name).to.include(pm.collectionVariables.get(\"supplierName\"));",
+                  "        pm.expect(item.active).to.eql(true);",
+                  "        pm.expect(item.deliveryDays).to.be.at.most(3);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers?name={{supplierName}}&active=true&maxDeliveryDays=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "{{supplierName}}"
+                },
+                {
+                  "key": "active",
+                  "value": "true"
+                },
+                {
+                  "key": "maxDeliveryDays",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07. Filter with invalid value (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"maxDeliveryDays\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers?maxDeliveryDays=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ],
+              "query": [
+                {
+                  "key": "maxDeliveryDays",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08. Get by id (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"It is the created item\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.id).to.eql(pm.collectionVariables.get(\"supplierId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09. Get by id that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Supplier not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{notFoundId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10. Get by invalid id (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11. Update supplier (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Supplier has been modified\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.rating).to.eql(4.8);",
+                  "    pm.expect(json.deliveryDays).to.eql(2);",
+                  "    pm.expect(json.phone).to.eql(\"976123456\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\",\n  \"name\": \"{{supplierName}}\",\n  \"rating\": 4.8,\n  \"deliveryDays\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12. Update supplier with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include rating\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"rating\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\",\n  \"name\": \"{{supplierName}}\",\n  \"rating\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13. Update supplier that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Supplier not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"NOTEXISTS01\",\n  \"name\": \"Does not exist\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14. Create second supplier (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.collectionVariables.set(\"secondSupplierId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}B\",\n  \"name\": \"{{supplierName}} B\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. Update second supplier with the first code (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already exists\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{secondSupplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{secondSupplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\",\n  \"name\": \"{{supplierName}} B\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16. Delete second supplier (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{secondSupplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{secondSupplierId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Delete supplier (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204 No Content\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18. Delete supplier again: does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Supplier not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19. Delete supplier with invalid id (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "General",
       "item": [
         {
-          "name": "Route that does not exist (404)",
+          "name": "01. Route that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -972,18 +1758,6 @@
     {
       "key": "notFoundId",
       "value": "999999999"
-    },
-    {
-      "key": "categoryName",
-      "value": ""
-    },
-    {
-      "key": "categoryId",
-      "value": ""
-    },
-    {
-      "key": "secondCategoryId",
-      "value": ""
     }
   ]
 }

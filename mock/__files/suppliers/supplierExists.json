@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "A supplier with that code already exists",
+  "errors": {}
+}
