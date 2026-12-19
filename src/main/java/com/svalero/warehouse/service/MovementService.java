@@ -17,7 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -32,6 +34,17 @@ public class MovementService {
 
     public List<MovementOutDto> getMovements(String type, Long materialCode, Long employeeId) {
         List<Movement> movements = movementRepository.findByFilters(type, materialCode, employeeId);
+        return movements.stream()
+                .map(this::toOutDto)
+                .toList();
+    }
+
+    // Desde el inicio del día "from" (00:00) hasta el final del día "to" (23:59:59.999...)
+    public List<MovementOutDto> getMovementsBetween(LocalDate from, LocalDate to) throws BadRequestException {
+        if (from.isAfter(to)) {
+            throw new BadRequestException("The 'from' date must be before or equal to the 'to' date");
+        }
+        List<Movement> movements = movementRepository.findBetweenDates(from.atStartOfDay(), to.atTime(LocalTime.MAX));
         return movements.stream()
                 .map(this::toOutDto)
                 .toList();

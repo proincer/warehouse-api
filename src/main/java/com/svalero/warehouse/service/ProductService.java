@@ -37,6 +37,13 @@ public class ProductService {
     @Autowired
     private MovementRepository movementRepository;
 
+    public List<ProductOutDto> getLowStockProducts() {
+        List<Product> products = productRepository.findLowStock();
+        return products.stream()
+                .map(this::toOutDto)
+                .toList();
+    }
+
     public List<ProductOutDto> getProducts(String description, Long categoryId, Boolean active) {
         List<Product> products = productRepository.findByFilters(description, categoryId, active);
         return products.stream()

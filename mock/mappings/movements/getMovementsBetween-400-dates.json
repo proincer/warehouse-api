@@ -1,0 +1,14 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "url": "/movements/between?from=2026-12-31&to=2026-12-01"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "movements/movementsBetweenDates400.json"
+  }
+}

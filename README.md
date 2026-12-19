@@ -116,6 +116,14 @@ En el PATCH solo se envían los campos que se quieren cambiar (por ejemplo `{"pr
 
 Los filtros de texto buscan coincidencias parciales y se pueden combinar. La especificación completa está en `warehouse.yaml` (se puede visualizar en https://editor.swagger.io).
 
+### Consultas (JPQL y SQL nativo)
+
+| Endpoint | Qué devuelve | Consulta |
+|---|---|---|
+| `GET /products/low-stock` | Productos activos con el stock por debajo del mínimo, de menor a mayor stock | JPQL (`ProductRepository.findLowStock`) |
+| `GET /categories/stock-summary` | Por cada categoría: nº de productos activos, unidades en stock y valor del stock (stock × precio) | SQL nativo con `LEFT JOIN` y `GROUP BY` (`CategoryRepository.getStockSummary`) |
+| `GET /movements/between?from=2026-12-01&to=2026-12-31` | Movimientos entre dos fechas (ambas obligatorias, formato `yyyy-MM-dd`; 400 si faltan, si no son fechas o si `from` es posterior a `to`) | JPQL con parámetros (`MovementRepository.findBetweenDates`) |
+
 ### Formato de los errores
 
 ```json

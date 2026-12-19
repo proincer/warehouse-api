@@ -5694,7 +5694,134 @@
           "response": []
         },
         {
-          "name": "29. Delete category that has products (409)",
+          "name": "29. Patch product to low stock: 3 units (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Stock is 3\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.stock).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "30. Get products with low stock (200) [JPQL]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The product is in the list and every product has low stock\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.map(item => item.id)).to.include(pm.collectionVariables.get(\"productId\"));",
+                  "    json.forEach(item => {",
+                  "        pm.expect(item.stock).to.be.below(item.minStock);",
+                  "        pm.expect(item.active).to.eql(true);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/low-stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "low-stock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "31. Get stock summary by category (200) [SQL nativo]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The category of the product has its totals\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const summary = json.find(item => item.categoryId === pm.collectionVariables.get(\"prodCategoryId\"));",
+                  "    pm.expect(summary).to.not.be.undefined;",
+                  "    pm.expect(summary.productCount).to.eql(1);",
+                  "    pm.expect(summary.totalUnits).to.eql(3);",
+                  "    pm.expect(summary.stockValue).to.eql(42);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/stock-summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "stock-summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "32. Delete category that has products (409)",
           "event": [
             {
               "listen": "test",
@@ -5730,7 +5857,7 @@
           "response": []
         },
         {
-          "name": "30. Delete supplier that has products (409)",
+          "name": "33. Delete supplier that has products (409)",
           "event": [
             {
               "listen": "test",
@@ -5766,7 +5893,7 @@
           "response": []
         },
         {
-          "name": "31. Delete location that has products (409)",
+          "name": "34. Delete location that has products (409)",
           "event": [
             {
               "listen": "test",
@@ -5802,7 +5929,7 @@
           "response": []
         },
         {
-          "name": "32. Delete product (204)",
+          "name": "35. Delete product (204)",
           "event": [
             {
               "listen": "test",
@@ -5833,7 +5960,7 @@
           "response": []
         },
         {
-          "name": "33. Delete product again: does not exist (404)",
+          "name": "36. Delete product again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -5869,7 +5996,7 @@
           "response": []
         },
         {
-          "name": "34. Delete product with invalid id (400)",
+          "name": "37. Delete product with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -5904,7 +6031,7 @@
           "response": []
         },
         {
-          "name": "35. [Setup] Delete category",
+          "name": "38. [Setup] Delete category",
           "event": [
             {
               "listen": "test",
@@ -5935,7 +6062,7 @@
           "response": []
         },
         {
-          "name": "36. [Setup] Delete supplier",
+          "name": "39. [Setup] Delete supplier",
           "event": [
             {
               "listen": "test",
@@ -5966,7 +6093,7 @@
           "response": []
         },
         {
-          "name": "37. [Setup] Delete location",
+          "name": "40. [Setup] Delete location",
           "event": [
             {
               "listen": "test",
@@ -8326,7 +8453,245 @@
           "response": []
         },
         {
-          "name": "16. Get all (200)",
+          "name": "16. Get movements between two dates (200) [JPQL]",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = d => new Date(Date.now() + d * 86400000).toISOString().substring(0, 10);",
+                  "pm.collectionVariables.set(\"yesterday\", day(-1));",
+                  "pm.collectionVariables.set(\"tomorrow\", day(1));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The movements of the period are included\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const ids = json.map(item => item.id);",
+                  "    pm.expect(ids).to.include(pm.collectionVariables.get(\"entryMovementId\"));",
+                  "    pm.expect(ids).to.include(pm.collectionVariables.get(\"adjustmentMovementId\"));",
+                  "    json.forEach(item => pm.expect(item.date >= pm.collectionVariables.get(\"yesterday\")).to.eql(true));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from={{yesterday}}&to={{tomorrow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{yesterday}}"
+                },
+                {
+                  "key": "to",
+                  "value": "{{tomorrow}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Get movements between two dates of the past: empty (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Empty list\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from=2000-01-01&to=2000-01-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2000-01-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2000-01-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18. Get movements between dates in the wrong order (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"before or equal\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from={{tomorrow}}&to={{yesterday}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{tomorrow}}"
+                },
+                {
+                  "key": "to",
+                  "value": "{{yesterday}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19. Get movements between dates without \"to\" (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"Missing parameter: to\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from={{yesterday}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{yesterday}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20. Get movements between dates with an invalid date (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"Invalid parameter: from\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from=abc&to={{tomorrow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "abc"
+                },
+                {
+                  "key": "to",
+                  "value": "{{tomorrow}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21. Get all (200)",
           "event": [
             {
               "listen": "test",
@@ -8361,7 +8726,7 @@
           "response": []
         },
         {
-          "name": "17. Filter (200)",
+          "name": "22. Filter (200)",
           "event": [
             {
               "listen": "test",
@@ -8414,7 +8779,7 @@
           "response": []
         },
         {
-          "name": "18. Filter with invalid value (400)",
+          "name": "23. Filter with invalid value (400)",
           "event": [
             {
               "listen": "test",
@@ -8455,7 +8820,7 @@
           "response": []
         },
         {
-          "name": "19. Get by id (200)",
+          "name": "24. Get by id (200)",
           "event": [
             {
               "listen": "test",
@@ -8490,7 +8855,7 @@
           "response": []
         },
         {
-          "name": "20. Get by id that does not exist (404)",
+          "name": "25. Get by id that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -8526,7 +8891,7 @@
           "response": []
         },
         {
-          "name": "21. Get by invalid id (400)",
+          "name": "26. Get by invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -8561,7 +8926,7 @@
           "response": []
         },
         {
-          "name": "22. Update movement (200): the stock does not change",
+          "name": "27. Update movement (200): the stock does not change",
           "event": [
             {
               "listen": "test",
@@ -8612,7 +8977,7 @@
           "response": []
         },
         {
-          "name": "23. Update movement with validation errors (400)",
+          "name": "28. Update movement with validation errors (400)",
           "event": [
             {
               "listen": "test",
@@ -8665,7 +9030,7 @@
           "response": []
         },
         {
-          "name": "24. Update movement that does not exist (404)",
+          "name": "29. Update movement that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -8715,7 +9080,7 @@
           "response": []
         },
         {
-          "name": "25. Patch movement: only reason (200), the stock does not change",
+          "name": "30. Patch movement: only reason (200), the stock does not change",
           "event": [
             {
               "listen": "test",
@@ -8767,7 +9132,7 @@
           "response": []
         },
         {
-          "name": "26. Patch movement with validation errors (400)",
+          "name": "31. Patch movement with validation errors (400)",
           "event": [
             {
               "listen": "test",
@@ -8821,7 +9186,7 @@
           "response": []
         },
         {
-          "name": "27. Patch movement that does not exist (404)",
+          "name": "32. Patch movement that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -8871,7 +9236,7 @@
           "response": []
         },
         {
-          "name": "28. Patch movement with an employee that does not exist (404)",
+          "name": "33. Patch movement with an employee that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -8921,7 +9286,7 @@
           "response": []
         },
         {
-          "name": "29. Delete product that has movements (409)",
+          "name": "34. Delete product that has movements (409)",
           "event": [
             {
               "listen": "test",
@@ -8957,7 +9322,7 @@
           "response": []
         },
         {
-          "name": "30. Delete employee that has movements (409)",
+          "name": "35. Delete employee that has movements (409)",
           "event": [
             {
               "listen": "test",
@@ -8993,7 +9358,7 @@
           "response": []
         },
         {
-          "name": "31. Delete EXIT movement (204)",
+          "name": "36. Delete EXIT movement (204)",
           "event": [
             {
               "listen": "test",
@@ -9024,7 +9389,7 @@
           "response": []
         },
         {
-          "name": "32. Delete ADJUSTMENT movement (204)",
+          "name": "37. Delete ADJUSTMENT movement (204)",
           "event": [
             {
               "listen": "test",
@@ -9055,7 +9420,7 @@
           "response": []
         },
         {
-          "name": "33. Delete ENTRY movement (204)",
+          "name": "38. Delete ENTRY movement (204)",
           "event": [
             {
               "listen": "test",
@@ -9086,7 +9451,7 @@
           "response": []
         },
         {
-          "name": "34. Delete ENTRY movement again: does not exist (404)",
+          "name": "39. Delete ENTRY movement again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -9122,7 +9487,7 @@
           "response": []
         },
         {
-          "name": "35. Delete ENTRY movement with invalid id (400)",
+          "name": "40. Delete ENTRY movement with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -9157,7 +9522,7 @@
           "response": []
         },
         {
-          "name": "36. [Setup] Delete product",
+          "name": "41. [Setup] Delete product",
           "event": [
             {
               "listen": "test",
@@ -9188,7 +9553,7 @@
           "response": []
         },
         {
-          "name": "37. [Setup] Delete employee",
+          "name": "42. [Setup] Delete employee",
           "event": [
             {
               "listen": "test",
@@ -9219,7 +9584,7 @@
           "response": []
         },
         {
-          "name": "38. [Setup] Delete category",
+          "name": "43. [Setup] Delete category",
           "event": [
             {
               "listen": "test",
@@ -9250,7 +9615,7 @@
           "response": []
         },
         {
-          "name": "39. [Setup] Delete supplier",
+          "name": "44. [Setup] Delete supplier",
           "event": [
             {
               "listen": "test",
@@ -9281,7 +9646,7 @@
           "response": []
         },
         {
-          "name": "40. [Setup] Delete location",
+          "name": "45. [Setup] Delete location",
           "event": [
             {
               "listen": "test",

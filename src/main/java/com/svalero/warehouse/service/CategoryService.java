@@ -4,6 +4,7 @@ import com.svalero.warehouse.domain.Category;
 import com.svalero.warehouse.dto.CategoryInDto;
 import com.svalero.warehouse.dto.CategoryOutDto;
 import com.svalero.warehouse.dto.CategoryPatchDto;
+import com.svalero.warehouse.dto.CategoryStockSummaryDto;
 import com.svalero.warehouse.exception.CategoryNotFoundException;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.repository.CategoryRepository;
@@ -29,6 +30,20 @@ public class CategoryService {
         List<Category> categories = categoryRepository.findByFilters(name, active, priority);
         return categories.stream()
                 .map(category -> modelMapper.map(category, CategoryOutDto.class))
+                .toList();
+    }
+
+    // Cada fila del SQL nativo llega como un Object[] con las columnas en el orden del SELECT.
+    // Se usa Number porque cada base de datos devuelve COUNT y SUM con un tipo distinto (Long, BigDecimal...)
+    public List<CategoryStockSummaryDto> getStockSummary() {
+        List<Object[]> rows = categoryRepository.getStockSummary();
+        return rows.stream()
+                .map(row -> new CategoryStockSummaryDto(
+                        ((Number) row[0]).longValue(),
+                        (String) row[1],
+                        ((Number) row[2]).longValue(),
+                        ((Number) row[3]).longValue(),
+                        Math.round(((Number) row[4]).doubleValue() * 100) / 100.0))
                 .toList();
     }
 
