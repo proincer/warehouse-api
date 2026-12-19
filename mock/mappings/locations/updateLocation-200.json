@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "PUT",
+    "url": "/locations/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "locations/updateLocation-200.json"
+  }
+}
