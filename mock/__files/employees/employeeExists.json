@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "An employee with that DNI already exists",
+  "errors": {}
+}

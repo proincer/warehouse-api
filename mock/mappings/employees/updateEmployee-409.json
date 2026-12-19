@@ -1,0 +1,19 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PUT",
+    "url": "/employees/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.dni == '87654321X')]"
+      }
+    ]
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "employees/employeeExists.json"
+  }
+}

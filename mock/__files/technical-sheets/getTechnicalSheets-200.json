@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "lengthCm": 30.0,
+    "widthCm": 20.0,
+    "heightCm": 15.0,
+    "weightKg": 4.2,
+    "color": "Plateado",
+    "material": "Acero cincado",
+    "fragile": false,
+    "maxStackable": 5,
+    "revisionDate": "2026-12-01",
+    "productId": 1,
+    "materialCode": 1020300045,
+    "productDescription": "Tornillo M8x20 cincado cabeza allen"
+  },
+  {
+    "id": 2,
+    "lengthCm": 30.0,
+    "widthCm": 20.0,
+    "heightCm": 12.0,
+    "weightKg": 3.1,
+    "color": "Plateado",
+    "material": "Acero cincado",
+    "fragile": false,
+    "maxStackable": 6,
+    "revisionDate": "2026-12-01",
+    "productId": 2,
+    "materialCode": 1020300046,
+    "productDescription": "Tuerca M8 cincada"
+  },
+  {
+    "id": 3,
+    "lengthCm": 40.0,
+    "widthCm": 40.0,
+    "heightCm": 25.0,
+    "weightKg": 9.0,
+    "color": "Rojo",
+    "material": "Cobre y PVC",
+    "fragile": true,
+    "maxStackable": 2,
+    "revisionDate": "2026-11-20",
+    "productId": 3,
+    "materialCode": 2050100010,
+    "productDescription": "Cable unifilar 2,5 mm rojo"
+  }
+]

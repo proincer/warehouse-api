@@ -1,0 +1,5 @@
+{
+  "errorCode": 409,
+  "errorMessage": "The product already has a technical sheet",
+  "errors": {}
+}

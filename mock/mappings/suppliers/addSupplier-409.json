@@ -1,0 +1,19 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "url": "/suppliers",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.supplierCode == 'PRV2026000001')]"
+      }
+    ]
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "suppliers/supplierExists.json"
+  }
+}

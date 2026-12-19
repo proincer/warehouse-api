@@ -1,0 +1,14 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "url": "/locations/1"
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "locations/locationHasRelations.json"
+  }
+}

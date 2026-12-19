@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "type": "ENTRY",
+    "quantity": 20,
+    "unitPrice": 12.5,
+    "reason": "Albarán 2026-1187",
+    "confirmed": true,
+    "date": "2026-12-07T10:15:30",
+    "productId": 1,
+    "materialCode": 1020300045,
+    "productDescription": "Tornillo M8x20 cincado cabeza allen",
+    "productStock": 60,
+    "employeeId": 1,
+    "employeeName": "Laura Gómez Pérez"
+  }
+]
