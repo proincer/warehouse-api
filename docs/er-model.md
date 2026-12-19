@@ -93,10 +93,16 @@ erDiagram
 
 ## Reglas de negocio
 
-- Un producto está en una única ubicación; una ubicación puede contener varios productos.
-- Un producto puede tener como máximo una ficha técnica (relación 1:1 opcional).
-- Al registrar un movimiento se actualiza el stock del producto:
-    - `ENTRY`: suma la cantidad.
-    - `EXIT`: resta la cantidad (error 400 si no hay stock suficiente).
-    - `ADJUSTMENT`: fija el stock al valor indicado.
-- El movimiento se registra indicando el `materialCode` del producto (no su id interno).
+- Los campos únicos (nombre de categoría, código de proveedor, código de ubicación, DNI del empleado y código de material del producto) no se pueden repetir: 409.
+- Un producto pertenece a una categoría, un proveedor y una ubicación. Si alguno no existe, la API responde 404.
+- Una ubicación puede contener varios productos; un producto está en una única ubicación.
+- No se puede borrar una categoría, un proveedor o una ubicación que tenga productos: 409.
+- Un producto puede tener como máximo una ficha técnica (relación 1:1 opcional): 409 si ya la tiene. Al borrar el producto se borra también su ficha técnica.
+- No se puede borrar un producto ni un empleado que tengan movimientos: 409.
+- El movimiento se registra indicando el `materialCode` del producto (no su id interno), y al registrarlo se actualiza el stock:
+  - `ENTRY`: suma la cantidad (mínimo 1).
+  - `EXIT`: resta la cantidad (mínimo 1). Si no hay stock suficiente: 400.
+  - `ADJUSTMENT`: fija el stock al valor indicado (puede ser 0).
+- Si no se indica `unitPrice`, el movimiento toma el precio del producto.
+- Modificar o borrar un movimiento **no recalcula el stock**: los movimientos son el histórico del almacén, y para corregir el stock se registra un `ADJUSTMENT`.
+- Las fechas de alta (`creationDate`, `registrationDate`) y la fecha del movimiento las pone el servidor. Si no se envían, `hireDate` y `revisionDate` toman la fecha del día.
