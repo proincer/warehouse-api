@@ -1,0 +1,11 @@
+{
+  "id": 4,
+  "supplierCode": "PRV2026000004",
+  "name": "Pinturas del Pilar",
+  "email": "pedidos@pinturaspilar.es",
+  "phone": "976333444",
+  "rating": 4.0,
+  "deliveryDays": 4,
+  "active": true,
+  "registrationDate": "2026-12-07"
+}

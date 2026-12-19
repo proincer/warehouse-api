@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "supplierCode": "PRV2026000001",
+  "name": "Suministros Industriales Ebro",
+  "email": "pedidos@suministrosebro.es",
+  "phone": "976123456",
+  "rating": 4.5,
+  "deliveryDays": 3,
+  "active": true,
+  "registrationDate": "2026-12-07"
+}
