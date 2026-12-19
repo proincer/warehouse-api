@@ -1,0 +1,22 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "/employees/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.dni",
+          "equalTo": ""
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "employees/employeeValidationError.json"
+  }
+}

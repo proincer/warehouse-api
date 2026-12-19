@@ -2,6 +2,7 @@ package com.svalero.warehouse.controller;
 
 import com.svalero.warehouse.dto.MovementInDto;
 import com.svalero.warehouse.dto.MovementOutDto;
+import com.svalero.warehouse.dto.MovementPatchDto;
 import com.svalero.warehouse.exception.BadRequestException;
 import com.svalero.warehouse.exception.EmployeeNotFoundException;
 import com.svalero.warehouse.exception.MovementNotFoundException;
@@ -57,6 +58,15 @@ public class MovementController {
         logger.info("PUT /movements/{}", movementId);
         MovementOutDto updatedMovement = movementService.updateMovement(movementId, movementInDto);
         return new ResponseEntity<>(updatedMovement, HttpStatus.OK);
+    }
+
+    @PatchMapping("/movements/{movementId}")
+    public ResponseEntity<MovementOutDto> patchMovement(@PathVariable long movementId,
+            @Valid @RequestBody MovementPatchDto movementPatchDto)
+            throws MovementNotFoundException, ProductNotFoundException, EmployeeNotFoundException {
+        logger.info("PATCH /movements/{} ({})", movementId, movementPatchDto);
+        MovementOutDto patchedMovement = movementService.patchMovement(movementId, movementPatchDto);
+        return new ResponseEntity<>(patchedMovement, HttpStatus.OK);
     }
 
     @DeleteMapping("/movements/{movementId}")

@@ -2,6 +2,7 @@ package com.svalero.warehouse.controller;
 
 import com.svalero.warehouse.dto.ProductInDto;
 import com.svalero.warehouse.dto.ProductOutDto;
+import com.svalero.warehouse.dto.ProductPatchDto;
 import com.svalero.warehouse.exception.*;
 import com.svalero.warehouse.service.ProductService;
 import jakarta.validation.Valid;
@@ -54,6 +55,16 @@ public class ProductController {
         logger.info("PUT /products/{}", productId);
         ProductOutDto updatedProduct = productService.updateProduct(productId, productInDto);
         return new ResponseEntity<>(updatedProduct, HttpStatus.OK);
+    }
+
+    @PatchMapping("/products/{productId}")
+    public ResponseEntity<ProductOutDto> patchProduct(@PathVariable long productId,
+            @Valid @RequestBody ProductPatchDto productPatchDto)
+            throws ProductNotFoundException, ConflictException, CategoryNotFoundException,
+            SupplierNotFoundException, LocationNotFoundException {
+        logger.info("PATCH /products/{} ({})", productId, productPatchDto);
+        ProductOutDto patchedProduct = productService.patchProduct(productId, productPatchDto);
+        return new ResponseEntity<>(patchedProduct, HttpStatus.OK);
     }
 
     @DeleteMapping("/products/{productId}")

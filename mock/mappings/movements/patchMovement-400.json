@@ -1,0 +1,22 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "/movements/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.type",
+          "equalTo": ""
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "movements/movementValidationError.json"
+  }
+}

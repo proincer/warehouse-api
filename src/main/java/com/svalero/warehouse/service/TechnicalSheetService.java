@@ -4,6 +4,7 @@ import com.svalero.warehouse.domain.Product;
 import com.svalero.warehouse.domain.TechnicalSheet;
 import com.svalero.warehouse.dto.TechnicalSheetInDto;
 import com.svalero.warehouse.dto.TechnicalSheetOutDto;
+import com.svalero.warehouse.dto.TechnicalSheetPatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.ProductNotFoundException;
 import com.svalero.warehouse.exception.TechnicalSheetNotFoundException;
@@ -70,6 +71,35 @@ public class TechnicalSheetService {
         TechnicalSheet updatedTechnicalSheet = technicalSheetRepository.save(technicalSheet);
 
         return toOutDto(updatedTechnicalSheet);
+    }
+
+    public TechnicalSheetOutDto patchTechnicalSheet(long technicalSheetId, TechnicalSheetPatchDto technicalSheetPatchDto)
+            throws TechnicalSheetNotFoundException, ProductNotFoundException, ConflictException {
+        TechnicalSheet technicalSheet = technicalSheetRepository.findById(technicalSheetId)
+                .orElseThrow(TechnicalSheetNotFoundException::new);
+
+        if (technicalSheetPatchDto.getProductId() != null) {
+            Product product = productRepository.findById(technicalSheetPatchDto.getProductId())
+                    .orElseThrow(ProductNotFoundException::new);
+            if (technicalSheetRepository.existsByProductIdAndIdNot(product.getId(), technicalSheetId)) {
+                throw new ConflictException("The product already has a technical sheet");
+            }
+            technicalSheet.setProduct(product);
+        }
+
+        // Solo se cambian los campos que vienen en el JSON (los que no son null)
+        if (technicalSheetPatchDto.getLengthCm() != null) technicalSheet.setLengthCm(technicalSheetPatchDto.getLengthCm());
+        if (technicalSheetPatchDto.getWidthCm() != null) technicalSheet.setWidthCm(technicalSheetPatchDto.getWidthCm());
+        if (technicalSheetPatchDto.getHeightCm() != null) technicalSheet.setHeightCm(technicalSheetPatchDto.getHeightCm());
+        if (technicalSheetPatchDto.getWeightKg() != null) technicalSheet.setWeightKg(technicalSheetPatchDto.getWeightKg());
+        if (technicalSheetPatchDto.getColor() != null) technicalSheet.setColor(technicalSheetPatchDto.getColor());
+        if (technicalSheetPatchDto.getMaterial() != null) technicalSheet.setMaterial(technicalSheetPatchDto.getMaterial());
+        if (technicalSheetPatchDto.getFragile() != null) technicalSheet.setFragile(technicalSheetPatchDto.getFragile());
+        if (technicalSheetPatchDto.getMaxStackable() != null) technicalSheet.setMaxStackable(technicalSheetPatchDto.getMaxStackable());
+        if (technicalSheetPatchDto.getRevisionDate() != null) technicalSheet.setRevisionDate(technicalSheetPatchDto.getRevisionDate());
+        TechnicalSheet patchedTechnicalSheet = technicalSheetRepository.save(technicalSheet);
+
+        return toOutDto(patchedTechnicalSheet);
     }
 
     public void deleteTechnicalSheet(long technicalSheetId) throws TechnicalSheetNotFoundException {

@@ -1,0 +1,19 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "/locations/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.code == 'A01-S03-L3')]"
+      }
+    ]
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "locations/locationExists.json"
+  }
+}

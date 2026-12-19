@@ -3,6 +3,7 @@ package com.svalero.warehouse.service;
 import com.svalero.warehouse.domain.Supplier;
 import com.svalero.warehouse.dto.SupplierInDto;
 import com.svalero.warehouse.dto.SupplierOutDto;
+import com.svalero.warehouse.dto.SupplierPatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.SupplierNotFoundException;
 import com.svalero.warehouse.repository.SupplierRepository;
@@ -62,6 +63,22 @@ public class SupplierService {
         Supplier updatedSupplier = supplierRepository.save(supplier);
 
         return modelMapper.map(updatedSupplier, SupplierOutDto.class);
+    }
+
+    public SupplierOutDto patchSupplier(long supplierId, SupplierPatchDto supplierPatchDto)
+            throws SupplierNotFoundException, ConflictException {
+        Supplier supplier = supplierRepository.findById(supplierId)
+                .orElseThrow(SupplierNotFoundException::new);
+
+        if (supplierPatchDto.getSupplierCode() != null
+                && supplierRepository.existsBySupplierCodeAndIdNot(supplierPatchDto.getSupplierCode(), supplierId)) {
+            throw new ConflictException("A supplier with that code already exists");
+        }
+
+        modelMapper.map(supplierPatchDto, supplier);
+        Supplier patchedSupplier = supplierRepository.save(supplier);
+
+        return modelMapper.map(patchedSupplier, SupplierOutDto.class);
     }
 
     public void deleteSupplier(long supplierId) throws SupplierNotFoundException, ConflictException {

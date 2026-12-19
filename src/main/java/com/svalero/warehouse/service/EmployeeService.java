@@ -3,6 +3,7 @@ package com.svalero.warehouse.service;
 import com.svalero.warehouse.domain.Employee;
 import com.svalero.warehouse.dto.EmployeeInDto;
 import com.svalero.warehouse.dto.EmployeeOutDto;
+import com.svalero.warehouse.dto.EmployeePatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.EmployeeNotFoundException;
 import com.svalero.warehouse.repository.EmployeeRepository;
@@ -64,6 +65,22 @@ public class EmployeeService {
         Employee updatedEmployee = employeeRepository.save(employee);
 
         return modelMapper.map(updatedEmployee, EmployeeOutDto.class);
+    }
+
+    public EmployeeOutDto patchEmployee(long employeeId, EmployeePatchDto employeePatchDto)
+            throws EmployeeNotFoundException, ConflictException {
+        Employee employee = employeeRepository.findById(employeeId)
+                .orElseThrow(EmployeeNotFoundException::new);
+
+        if (employeePatchDto.getDni() != null
+                && employeeRepository.existsByDniAndIdNot(employeePatchDto.getDni(), employeeId)) {
+            throw new ConflictException("An employee with that DNI already exists");
+        }
+
+        modelMapper.map(employeePatchDto, employee);
+        Employee patchedEmployee = employeeRepository.save(employee);
+
+        return modelMapper.map(patchedEmployee, EmployeeOutDto.class);
     }
 
     public void deleteEmployee(long employeeId) throws EmployeeNotFoundException, ConflictException {

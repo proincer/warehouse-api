@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "PATCH",
+    "url": "/locations/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "locations/patchLocation-200.json"
+  }
+}

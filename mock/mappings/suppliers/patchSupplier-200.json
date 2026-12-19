@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "PATCH",
+    "url": "/suppliers/1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "suppliers/patchSupplier-200.json"
+  }
+}
