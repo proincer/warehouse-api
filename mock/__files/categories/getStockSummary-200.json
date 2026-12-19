@@ -1,0 +1,23 @@
+[
+  {
+    "categoryId": 1,
+    "categoryName": "Tornillería",
+    "productCount": 2,
+    "totalUnits": 48,
+    "stockValue": 555.2
+  },
+  {
+    "categoryId": 2,
+    "categoryName": "Electricidad",
+    "productCount": 1,
+    "totalUnits": 1200,
+    "stockValue": 540.0
+  },
+  {
+    "categoryId": 3,
+    "categoryName": "Pinturas",
+    "productCount": 0,
+    "totalUnits": 0,
+    "stockValue": 0.0
+  }
+]

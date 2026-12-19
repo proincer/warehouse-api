@@ -611,7 +611,316 @@
           "response": []
         },
         {
-          "name": "14. Create second category (201)",
+          "name": "14. Patch category: only priority (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only priority has changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.priority).to.eql(4);",
+                  "    pm.expect(json.description).to.eql(\"Updated by the Postman runner\");",
+                  "    pm.expect(json.code).to.eql(\"TST\");",
+                  "    pm.expect(json.maxTemperature).to.eql(22.5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. Patch category: two fields (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Both fields have changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.active).to.eql(false);",
+                  "    pm.expect(json.maxTemperature).to.eql(8.5);",
+                  "    pm.expect(json.priority).to.eql(4);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": false,\n  \"maxTemperature\": 8.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16. Patch category with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include priority and code\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"priority\");",
+                  "    pm.expect(json.errors).to.have.property(\"code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": 9,\n  \"code\": \"tst\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Patch category with empty name (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include name\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"name\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18. Patch category that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Category not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19. Patch category with invalid id (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "abc"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20. Create second category (201)",
           "event": [
             {
               "listen": "test",
@@ -656,7 +965,7 @@
           "response": []
         },
         {
-          "name": "15. Update second category with the first name (409)",
+          "name": "21. Update second category with the first name (409)",
           "event": [
             {
               "listen": "test",
@@ -706,7 +1015,57 @@
           "response": []
         },
         {
-          "name": "16. Delete second category (204)",
+          "name": "22. Patch second category with the first name (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already exists\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{secondCategoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "{{secondCategoryId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{categoryName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23. Delete second category (204)",
           "event": [
             {
               "listen": "test",
@@ -737,7 +1096,7 @@
           "response": []
         },
         {
-          "name": "17. Delete category (204)",
+          "name": "24. Delete category (204)",
           "event": [
             {
               "listen": "test",
@@ -768,7 +1127,7 @@
           "response": []
         },
         {
-          "name": "18. Delete category again: does not exist (404)",
+          "name": "25. Delete category again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -804,7 +1163,7 @@
           "response": []
         },
         {
-          "name": "19. Delete category with invalid id (400)",
+          "name": "26. Delete category with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -839,7 +1198,7 @@
           "response": []
         },
         {
-          "name": "20. Delete without id: method not allowed (405)",
+          "name": "27. Delete without id: method not allowed (405)",
           "event": [
             {
               "listen": "test",
@@ -1480,7 +1839,162 @@
           "response": []
         },
         {
-          "name": "14. Create second supplier (201)",
+          "name": "14. Patch supplier: only rating (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only rating has changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.rating).to.eql(2.5);",
+                  "    pm.expect(json.deliveryDays).to.eql(2);",
+                  "    pm.expect(json.phone).to.eql(\"976123456\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 2.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. Patch supplier with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include email and phone\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"email\");",
+                  "    pm.expect(json.errors).to.have.property(\"phone\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{supplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{supplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"wrong\",\n  \"phone\": \"1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16. Patch supplier that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Supplier not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Create second supplier (201)",
           "event": [
             {
               "listen": "test",
@@ -1525,7 +2039,7 @@
           "response": []
         },
         {
-          "name": "15. Update second supplier with the first code (409)",
+          "name": "18. Update second supplier with the first code (409)",
           "event": [
             {
               "listen": "test",
@@ -1575,7 +2089,57 @@
           "response": []
         },
         {
-          "name": "16. Delete second supplier (204)",
+          "name": "19. Patch second supplier with the first code (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already exists\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/{{secondSupplierId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "{{secondSupplierId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierCode\": \"{{supplierCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20. Delete second supplier (204)",
           "event": [
             {
               "listen": "test",
@@ -1606,7 +2170,7 @@
           "response": []
         },
         {
-          "name": "17. Delete supplier (204)",
+          "name": "21. Delete supplier (204)",
           "event": [
             {
               "listen": "test",
@@ -1637,7 +2201,7 @@
           "response": []
         },
         {
-          "name": "18. Delete supplier again: does not exist (404)",
+          "name": "22. Delete supplier again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -1673,7 +2237,7 @@
           "response": []
         },
         {
-          "name": "19. Delete supplier with invalid id (400)",
+          "name": "23. Delete supplier with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -2320,7 +2884,162 @@
           "response": []
         },
         {
-          "name": "14. Create second location (201)",
+          "name": "14. Patch location: only available (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only available has changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.available).to.eql(true);",
+                  "    pm.expect(json.maxHeightCm).to.eql(45);",
+                  "    pm.expect(json.code).to.eql(pm.collectionVariables.get(\"locCode\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/locations/{{locationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "{{locationId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"available\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. Patch location with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include level and code\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"level\");",
+                  "    pm.expect(json.errors).to.have.property(\"code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/locations/{{locationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "{{locationId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level\": 0,\n  \"code\": \"X\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16. Patch location that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Location not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/locations/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"available\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Create second location (201)",
           "event": [
             {
               "listen": "test",
@@ -2365,7 +3084,7 @@
           "response": []
         },
         {
-          "name": "15. Update second location with the first code (409)",
+          "name": "18. Update second location with the first code (409)",
           "event": [
             {
               "listen": "test",
@@ -2415,7 +3134,57 @@
           "response": []
         },
         {
-          "name": "16. Delete second location (204)",
+          "name": "19. Patch second location with the first code (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already exists\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/locations/{{secondLocationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "locations",
+                "{{secondLocationId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{locCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20. Delete second location (204)",
           "event": [
             {
               "listen": "test",
@@ -2446,7 +3215,7 @@
           "response": []
         },
         {
-          "name": "17. Delete location (204)",
+          "name": "21. Delete location (204)",
           "event": [
             {
               "listen": "test",
@@ -2477,7 +3246,7 @@
           "response": []
         },
         {
-          "name": "18. Delete location again: does not exist (404)",
+          "name": "22. Delete location again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -2513,7 +3282,7 @@
           "response": []
         },
         {
-          "name": "19. Delete location with invalid id (400)",
+          "name": "23. Delete location with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -3156,7 +3925,162 @@
           "response": []
         },
         {
-          "name": "14. Create second employee (201)",
+          "name": "14. Patch employee: only salary (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only salary has changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.salary).to.eql(1900);",
+                  "    pm.expect(json.position).to.eql(\"Encargado de turno\");",
+                  "    pm.expect(json.accessLevel).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employees/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employees",
+                "{{employeeId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salary\": 1900.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. Patch employee with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include dni and accessLevel\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"dni\");",
+                  "    pm.expect(json.errors).to.have.property(\"accessLevel\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employees/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employees",
+                "{{employeeId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"123\",\n  \"accessLevel\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16. Patch employee that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Employee not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employees/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employees",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salary\": 1000.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Create second employee (201)",
           "event": [
             {
               "listen": "test",
@@ -3201,7 +4125,7 @@
           "response": []
         },
         {
-          "name": "15. Update second employee with the first DNI (409)",
+          "name": "18. Update second employee with the first DNI (409)",
           "event": [
             {
               "listen": "test",
@@ -3251,7 +4175,57 @@
           "response": []
         },
         {
-          "name": "16. Delete second employee (204)",
+          "name": "19. Patch second employee with the first DNI (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already exists\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employees/{{secondEmployeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employees",
+                "{{secondEmployeeId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"{{employeeDni}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20. Delete second employee (204)",
           "event": [
             {
               "listen": "test",
@@ -3282,7 +4256,7 @@
           "response": []
         },
         {
-          "name": "17. Delete employee (204)",
+          "name": "21. Delete employee (204)",
           "event": [
             {
               "listen": "test",
@@ -3313,7 +4287,7 @@
           "response": []
         },
         {
-          "name": "18. Delete employee again: does not exist (404)",
+          "name": "22. Delete employee again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -3349,7 +4323,7 @@
           "response": []
         },
         {
-          "name": "19. Delete employee with invalid id (400)",
+          "name": "23. Delete employee with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -4338,7 +5312,213 @@
           "response": []
         },
         {
-          "name": "21. Create second product (201)",
+          "name": "21. Patch product: only price (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only price has changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.price).to.eql(14);",
+                  "    pm.expect(json.minStock).to.eql(15);",
+                  "    pm.expect(json.stock).to.eql(40);",
+                  "    pm.expect(json.categoryId).to.eql(pm.collectionVariables.get(\"prodCategoryId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 14.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22. Patch product with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include unitOfMeasure and materialCode\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"unitOfMeasure\");",
+                  "    pm.expect(json.errors).to.have.property(\"materialCode\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitOfMeasure\": \"LITRO\",\n  \"materialCode\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23. Patch product that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Product not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "24. Patch product with a category that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Category not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": {{notFoundId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "25. Create second product (201)",
           "event": [
             {
               "listen": "test",
@@ -4383,7 +5563,7 @@
           "response": []
         },
         {
-          "name": "22. Update second product with the first material code (409)",
+          "name": "26. Update second product with the first material code (409)",
           "event": [
             {
               "listen": "test",
@@ -4433,7 +5613,57 @@
           "response": []
         },
         {
-          "name": "23. Delete second product (204)",
+          "name": "27. Patch second product with the first material code (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already exists\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{secondProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{secondProductId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"materialCode\": {{runId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "28. Delete second product (204)",
           "event": [
             {
               "listen": "test",
@@ -4464,7 +5694,134 @@
           "response": []
         },
         {
-          "name": "24. Delete category that has products (409)",
+          "name": "29. Patch product to low stock: 3 units (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Stock is 3\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.stock).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "30. Get products with low stock (200) [JPQL]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The product is in the list and every product has low stock\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.map(item => item.id)).to.include(pm.collectionVariables.get(\"productId\"));",
+                  "    json.forEach(item => {",
+                  "        pm.expect(item.stock).to.be.below(item.minStock);",
+                  "        pm.expect(item.active).to.eql(true);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/low-stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "low-stock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "31. Get stock summary by category (200) [SQL nativo]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The category of the product has its totals\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const summary = json.find(item => item.categoryId === pm.collectionVariables.get(\"prodCategoryId\"));",
+                  "    pm.expect(summary).to.not.be.undefined;",
+                  "    pm.expect(summary.productCount).to.eql(1);",
+                  "    pm.expect(summary.totalUnits).to.eql(3);",
+                  "    pm.expect(summary.stockValue).to.eql(42);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/stock-summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                "stock-summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "32. Delete category that has products (409)",
           "event": [
             {
               "listen": "test",
@@ -4500,7 +5857,7 @@
           "response": []
         },
         {
-          "name": "25. Delete supplier that has products (409)",
+          "name": "33. Delete supplier that has products (409)",
           "event": [
             {
               "listen": "test",
@@ -4536,7 +5893,7 @@
           "response": []
         },
         {
-          "name": "26. Delete location that has products (409)",
+          "name": "34. Delete location that has products (409)",
           "event": [
             {
               "listen": "test",
@@ -4572,7 +5929,7 @@
           "response": []
         },
         {
-          "name": "27. Delete product (204)",
+          "name": "35. Delete product (204)",
           "event": [
             {
               "listen": "test",
@@ -4603,7 +5960,7 @@
           "response": []
         },
         {
-          "name": "28. Delete product again: does not exist (404)",
+          "name": "36. Delete product again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -4639,7 +5996,7 @@
           "response": []
         },
         {
-          "name": "29. Delete product with invalid id (400)",
+          "name": "37. Delete product with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -4674,7 +6031,7 @@
           "response": []
         },
         {
-          "name": "30. [Setup] Delete category",
+          "name": "38. [Setup] Delete category",
           "event": [
             {
               "listen": "test",
@@ -4705,7 +6062,7 @@
           "response": []
         },
         {
-          "name": "31. [Setup] Delete supplier",
+          "name": "39. [Setup] Delete supplier",
           "event": [
             {
               "listen": "test",
@@ -4736,7 +6093,7 @@
           "response": []
         },
         {
-          "name": "32. [Setup] Delete location",
+          "name": "40. [Setup] Delete location",
           "event": [
             {
               "listen": "test",
@@ -5659,7 +7016,260 @@
           "response": []
         },
         {
-          "name": "20. Create sheet for the second product (201)",
+          "name": "20. Patch technical sheet: only fragile (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only fragile has changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.fragile).to.eql(false);",
+                  "    pm.expect(json.weightKg).to.eql(4.4);",
+                  "    pm.expect(json.productId).to.eql(pm.collectionVariables.get(\"tsProductId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fragile\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21. Patch technical sheet with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include weightKg\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"weightKg\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weightKg\": -2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22. Patch technical sheet that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Technical sheet not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fragile\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23. Patch technical sheet with a product that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Product not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{notFoundId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "24. Patch technical sheet back to fragile (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Fragile again\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.fragile).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{technicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{technicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fragile\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "25. Create sheet for the second product (201)",
           "event": [
             {
               "listen": "test",
@@ -5704,7 +7314,7 @@
           "response": []
         },
         {
-          "name": "21. Move second sheet to the first product (409)",
+          "name": "26. Move second sheet to the first product (409)",
           "event": [
             {
               "listen": "test",
@@ -5754,7 +7364,57 @@
           "response": []
         },
         {
-          "name": "22. Delete technical sheet (204)",
+          "name": "27. Patch second sheet to the first product (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 409 Conflict\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 409\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(409);",
+                  "    pm.expect(json.errorMessage).to.include(\"already has a technical sheet\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/technical-sheets/{{secondTechnicalSheetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "technical-sheets",
+                "{{secondTechnicalSheetId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{tsProductId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "28. Delete technical sheet (204)",
           "event": [
             {
               "listen": "test",
@@ -5785,7 +7445,7 @@
           "response": []
         },
         {
-          "name": "23. Delete technical sheet again: does not exist (404)",
+          "name": "29. Delete technical sheet again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -5821,7 +7481,7 @@
           "response": []
         },
         {
-          "name": "24. Delete technical sheet with invalid id (400)",
+          "name": "30. Delete technical sheet with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -5856,7 +7516,7 @@
           "response": []
         },
         {
-          "name": "25. Delete product that has a technical sheet (204)",
+          "name": "31. Delete product that has a technical sheet (204)",
           "event": [
             {
               "listen": "test",
@@ -5887,7 +7547,7 @@
           "response": []
         },
         {
-          "name": "26. Its technical sheet has been deleted too (404)",
+          "name": "32. Its technical sheet has been deleted too (404)",
           "event": [
             {
               "listen": "test",
@@ -5923,7 +7583,7 @@
           "response": []
         },
         {
-          "name": "27. [Setup] Delete second product",
+          "name": "33. [Setup] Delete second product",
           "event": [
             {
               "listen": "test",
@@ -5954,7 +7614,7 @@
           "response": []
         },
         {
-          "name": "28. [Setup] Delete category",
+          "name": "34. [Setup] Delete category",
           "event": [
             {
               "listen": "test",
@@ -5985,7 +7645,7 @@
           "response": []
         },
         {
-          "name": "29. [Setup] Delete supplier",
+          "name": "35. [Setup] Delete supplier",
           "event": [
             {
               "listen": "test",
@@ -6016,7 +7676,7 @@
           "response": []
         },
         {
-          "name": "30. [Setup] Delete location",
+          "name": "36. [Setup] Delete location",
           "event": [
             {
               "listen": "test",
@@ -6793,7 +8453,245 @@
           "response": []
         },
         {
-          "name": "16. Get all (200)",
+          "name": "16. Get movements between two dates (200) [JPQL]",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = d => new Date(Date.now() + d * 86400000).toISOString().substring(0, 10);",
+                  "pm.collectionVariables.set(\"yesterday\", day(-1));",
+                  "pm.collectionVariables.set(\"tomorrow\", day(1));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"The movements of the period are included\", function () {",
+                  "    const json = pm.response.json();",
+                  "    const ids = json.map(item => item.id);",
+                  "    pm.expect(ids).to.include(pm.collectionVariables.get(\"entryMovementId\"));",
+                  "    pm.expect(ids).to.include(pm.collectionVariables.get(\"adjustmentMovementId\"));",
+                  "    json.forEach(item => pm.expect(item.date >= pm.collectionVariables.get(\"yesterday\")).to.eql(true));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from={{yesterday}}&to={{tomorrow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{yesterday}}"
+                },
+                {
+                  "key": "to",
+                  "value": "{{tomorrow}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Get movements between two dates of the past: empty (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Empty list\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from=2000-01-01&to=2000-01-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2000-01-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2000-01-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "18. Get movements between dates in the wrong order (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"before or equal\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from={{tomorrow}}&to={{yesterday}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{tomorrow}}"
+                },
+                {
+                  "key": "to",
+                  "value": "{{yesterday}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "19. Get movements between dates without \"to\" (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"Missing parameter: to\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from={{yesterday}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{yesterday}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "20. Get movements between dates with an invalid date (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "    pm.expect(json.errorMessage).to.include(\"Invalid parameter: from\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements/between?from=abc&to={{tomorrow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "abc"
+                },
+                {
+                  "key": "to",
+                  "value": "{{tomorrow}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "21. Get all (200)",
           "event": [
             {
               "listen": "test",
@@ -6828,7 +8726,7 @@
           "response": []
         },
         {
-          "name": "17. Filter (200)",
+          "name": "22. Filter (200)",
           "event": [
             {
               "listen": "test",
@@ -6881,7 +8779,7 @@
           "response": []
         },
         {
-          "name": "18. Filter with invalid value (400)",
+          "name": "23. Filter with invalid value (400)",
           "event": [
             {
               "listen": "test",
@@ -6922,7 +8820,7 @@
           "response": []
         },
         {
-          "name": "19. Get by id (200)",
+          "name": "24. Get by id (200)",
           "event": [
             {
               "listen": "test",
@@ -6957,7 +8855,7 @@
           "response": []
         },
         {
-          "name": "20. Get by id that does not exist (404)",
+          "name": "25. Get by id that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -6993,7 +8891,7 @@
           "response": []
         },
         {
-          "name": "21. Get by invalid id (400)",
+          "name": "26. Get by invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -7028,7 +8926,7 @@
           "response": []
         },
         {
-          "name": "22. Update movement (200): the stock does not change",
+          "name": "27. Update movement (200): the stock does not change",
           "event": [
             {
               "listen": "test",
@@ -7079,7 +8977,7 @@
           "response": []
         },
         {
-          "name": "23. Update movement with validation errors (400)",
+          "name": "28. Update movement with validation errors (400)",
           "event": [
             {
               "listen": "test",
@@ -7132,7 +9030,7 @@
           "response": []
         },
         {
-          "name": "24. Update movement that does not exist (404)",
+          "name": "29. Update movement that does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -7182,7 +9080,213 @@
           "response": []
         },
         {
-          "name": "25. Delete product that has movements (409)",
+          "name": "30. Patch movement: only reason (200), the stock does not change",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Only reason has changed\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.reason).to.eql(\"Albarán corregido\");",
+                  "    pm.expect(json.confirmed).to.eql(false);",
+                  "    pm.expect(json.quantity).to.eql(5);",
+                  "    pm.expect(json.productStock).to.eql(50);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movements/{{entryMovementId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "{{entryMovementId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Albarán corregido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "31. Patch movement with validation errors (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 400\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(400);",
+                  "});",
+                  "pm.test(\"Errors include type and quantity\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errors).to.have.property(\"type\");",
+                  "    pm.expect(json.errors).to.have.property(\"quantity\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movements/{{entryMovementId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "{{entryMovementId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"GIFT\",\n  \"quantity\": -1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "32. Patch movement that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Movement not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movements/{{notFoundId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "{{notFoundId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmed\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "33. Patch movement with an employee that does not exist (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Error body has errorCode 404\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.errorCode).to.eql(404);",
+                  "    pm.expect(json.errorMessage).to.include(\"Employee not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movements/{{entryMovementId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movements",
+                "{{entryMovementId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": {{notFoundId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "34. Delete product that has movements (409)",
           "event": [
             {
               "listen": "test",
@@ -7218,7 +9322,7 @@
           "response": []
         },
         {
-          "name": "26. Delete employee that has movements (409)",
+          "name": "35. Delete employee that has movements (409)",
           "event": [
             {
               "listen": "test",
@@ -7254,7 +9358,7 @@
           "response": []
         },
         {
-          "name": "27. Delete EXIT movement (204)",
+          "name": "36. Delete EXIT movement (204)",
           "event": [
             {
               "listen": "test",
@@ -7285,7 +9389,7 @@
           "response": []
         },
         {
-          "name": "28. Delete ADJUSTMENT movement (204)",
+          "name": "37. Delete ADJUSTMENT movement (204)",
           "event": [
             {
               "listen": "test",
@@ -7316,7 +9420,7 @@
           "response": []
         },
         {
-          "name": "29. Delete ENTRY movement (204)",
+          "name": "38. Delete ENTRY movement (204)",
           "event": [
             {
               "listen": "test",
@@ -7347,7 +9451,7 @@
           "response": []
         },
         {
-          "name": "30. Delete ENTRY movement again: does not exist (404)",
+          "name": "39. Delete ENTRY movement again: does not exist (404)",
           "event": [
             {
               "listen": "test",
@@ -7383,7 +9487,7 @@
           "response": []
         },
         {
-          "name": "31. Delete ENTRY movement with invalid id (400)",
+          "name": "40. Delete ENTRY movement with invalid id (400)",
           "event": [
             {
               "listen": "test",
@@ -7418,7 +9522,7 @@
           "response": []
         },
         {
-          "name": "32. [Setup] Delete product",
+          "name": "41. [Setup] Delete product",
           "event": [
             {
               "listen": "test",
@@ -7449,7 +9553,7 @@
           "response": []
         },
         {
-          "name": "33. [Setup] Delete employee",
+          "name": "42. [Setup] Delete employee",
           "event": [
             {
               "listen": "test",
@@ -7480,7 +9584,7 @@
           "response": []
         },
         {
-          "name": "34. [Setup] Delete category",
+          "name": "43. [Setup] Delete category",
           "event": [
             {
               "listen": "test",
@@ -7511,7 +9615,7 @@
           "response": []
         },
         {
-          "name": "35. [Setup] Delete supplier",
+          "name": "44. [Setup] Delete supplier",
           "event": [
             {
               "listen": "test",
@@ -7542,7 +9646,7 @@
           "response": []
         },
         {
-          "name": "36. [Setup] Delete location",
+          "name": "45. [Setup] Delete location",
           "event": [
             {
               "listen": "test",

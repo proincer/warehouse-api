@@ -2,6 +2,8 @@ package com.svalero.warehouse.controller;
 
 import com.svalero.warehouse.dto.CategoryInDto;
 import com.svalero.warehouse.dto.CategoryOutDto;
+import com.svalero.warehouse.dto.CategoryPatchDto;
+import com.svalero.warehouse.dto.CategoryStockSummaryDto;
 import com.svalero.warehouse.exception.CategoryNotFoundException;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.service.CategoryService;
@@ -32,6 +34,13 @@ public class CategoryController {
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }
 
+    @GetMapping("/categories/stock-summary")
+    public ResponseEntity<List<CategoryStockSummaryDto>> getStockSummary() {
+        logger.info("GET /categories/stock-summary");
+        List<CategoryStockSummaryDto> summary = categoryService.getStockSummary();
+        return new ResponseEntity<>(summary, HttpStatus.OK);
+    }
+
     @GetMapping("/categories/{categoryId}")
     public ResponseEntity<CategoryOutDto> getCategory(@PathVariable long categoryId) throws CategoryNotFoundException {
         logger.info("GET /categories/{}", categoryId);
@@ -54,6 +63,15 @@ public class CategoryController {
         logger.info("PUT /categories/{}", categoryId);
         CategoryOutDto updatedCategory = categoryService.updateCategory(categoryId, categoryInDto);
         return new ResponseEntity<>(updatedCategory, HttpStatus.OK);
+    }
+
+    @PatchMapping("/categories/{categoryId}")
+    public ResponseEntity<CategoryOutDto> patchCategory(@PathVariable long categoryId,
+                                                        @Valid @RequestBody CategoryPatchDto categoryPatchDto)
+            throws CategoryNotFoundException, ConflictException {
+        logger.info("PATCH /categories/{} ({})", categoryId, categoryPatchDto);
+        CategoryOutDto patchedCategory = categoryService.patchCategory(categoryId, categoryPatchDto);
+        return new ResponseEntity<>(patchedCategory, HttpStatus.OK);
     }
 
     @DeleteMapping("/categories/{categoryId}")

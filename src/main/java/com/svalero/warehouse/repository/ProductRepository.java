@@ -20,6 +20,10 @@ public interface ProductRepository extends CrudRepository<Product, Long> {
     boolean existsBySupplierId(Long supplierId);
     boolean existsByLocationId(Long locationId);
 
+    // Endpoint con JPQL: productos activos cuyo stock está por debajo del stock mínimo
+    @Query("SELECT p FROM product p WHERE p.active = true AND p.stock < p.minStock ORDER BY p.stock ASC")
+    List<Product> findLowStock();
+
     @Query("SELECT p FROM product p WHERE " +
             "(:description IS NULL OR p.description LIKE CONCAT('%', :description, '%')) AND " +
             "(:categoryId IS NULL OR p.category.id = :categoryId) AND " +

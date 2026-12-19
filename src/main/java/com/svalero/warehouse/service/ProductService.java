@@ -6,6 +6,7 @@ import com.svalero.warehouse.domain.Product;
 import com.svalero.warehouse.domain.Supplier;
 import com.svalero.warehouse.dto.ProductInDto;
 import com.svalero.warehouse.dto.ProductOutDto;
+import com.svalero.warehouse.dto.ProductPatchDto;
 import com.svalero.warehouse.exception.*;
 import com.svalero.warehouse.repository.CategoryRepository;
 import com.svalero.warehouse.repository.LocationRepository;
@@ -35,6 +36,13 @@ public class ProductService {
     private TechnicalSheetRepository technicalSheetRepository;
     @Autowired
     private MovementRepository movementRepository;
+
+    public List<ProductOutDto> getLowStockProducts() {
+        List<Product> products = productRepository.findLowStock();
+        return products.stream()
+                .map(this::toOutDto)
+                .toList();
+    }
 
     public List<ProductOutDto> getProducts(String description, Long categoryId, Boolean active) {
         List<Product> products = productRepository.findByFilters(description, categoryId, active);
@@ -77,6 +85,42 @@ public class ProductService {
         Product updatedProduct = productRepository.save(product);
 
         return toOutDto(updatedProduct);
+    }
+
+    public ProductOutDto patchProduct(long productId, ProductPatchDto productPatchDto)
+            throws ProductNotFoundException, ConflictException, CategoryNotFoundException,
+            SupplierNotFoundException, LocationNotFoundException {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(ProductNotFoundException::new);
+
+        if (productPatchDto.getMaterialCode() != null
+                && productRepository.existsByMaterialCodeAndIdNot(productPatchDto.getMaterialCode(), productId)) {
+            throw new ConflictException("A product with that material code already exists");
+        }
+
+        // Solo se cambian los campos que vienen en el JSON (los que no son null)
+        if (productPatchDto.getMaterialCode() != null) product.setMaterialCode(productPatchDto.getMaterialCode());
+        if (productPatchDto.getDescription() != null) product.setDescription(productPatchDto.getDescription());
+        if (productPatchDto.getUnitOfMeasure() != null) product.setUnitOfMeasure(productPatchDto.getUnitOfMeasure());
+        if (productPatchDto.getPrice() != null) product.setPrice(productPatchDto.getPrice());
+        if (productPatchDto.getStock() != null) product.setStock(productPatchDto.getStock());
+        if (productPatchDto.getMinStock() != null) product.setMinStock(productPatchDto.getMinStock());
+        if (productPatchDto.getActive() != null) product.setActive(productPatchDto.getActive());
+        if (productPatchDto.getCategoryId() != null) {
+            product.setCategory(categoryRepository.findById(productPatchDto.getCategoryId())
+                    .orElseThrow(CategoryNotFoundException::new));
+        }
+        if (productPatchDto.getSupplierId() != null) {
+            product.setSupplier(supplierRepository.findById(productPatchDto.getSupplierId())
+                    .orElseThrow(SupplierNotFoundException::new));
+        }
+        if (productPatchDto.getLocationId() != null) {
+            product.setLocation(locationRepository.findById(productPatchDto.getLocationId())
+                    .orElseThrow(LocationNotFoundException::new));
+        }
+        Product patchedProduct = productRepository.save(product);
+
+        return toOutDto(patchedProduct);
     }
 
     @Transactional

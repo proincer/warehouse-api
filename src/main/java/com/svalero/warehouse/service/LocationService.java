@@ -3,6 +3,7 @@ package com.svalero.warehouse.service;
 import com.svalero.warehouse.domain.Location;
 import com.svalero.warehouse.dto.LocationInDto;
 import com.svalero.warehouse.dto.LocationOutDto;
+import com.svalero.warehouse.dto.LocationPatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.LocationNotFoundException;
 import com.svalero.warehouse.repository.LocationRepository;
@@ -64,6 +65,22 @@ public class LocationService {
         Location updatedLocation = locationRepository.save(location);
 
         return modelMapper.map(updatedLocation, LocationOutDto.class);
+    }
+
+    public LocationOutDto patchLocation(long locationId, LocationPatchDto locationPatchDto)
+            throws LocationNotFoundException, ConflictException {
+        Location location = locationRepository.findById(locationId)
+                .orElseThrow(LocationNotFoundException::new);
+
+        if (locationPatchDto.getCode() != null
+                && locationRepository.existsByCodeAndIdNot(locationPatchDto.getCode(), locationId)) {
+            throw new ConflictException("A location with that code already exists");
+        }
+
+        modelMapper.map(locationPatchDto, location);
+        Location patchedLocation = locationRepository.save(location);
+
+        return modelMapper.map(patchedLocation, LocationOutDto.class);
     }
 
     public void deleteLocation(long locationId) throws LocationNotFoundException, ConflictException {

@@ -89,7 +89,7 @@ Cada carpeta crea sus propios datos, los prueba y los borra al final, así que l
 
 ## Endpoints
 
-Todas las entidades tienen las cinco operaciones CRUD:
+Todas las entidades tienen las operaciones CRUD y, además, PATCH para modificar solo algunos atributos:
 
 | Método | Ruta | Respuestas |
 |---|---|---|
@@ -97,9 +97,12 @@ Todas las entidades tienen las cinco operaciones CRUD:
 | GET | `/{recurso}/{id}` | 200, 400, 404, 500 |
 | POST | `/{recurso}` | 201, 400, 404\*, 409, 500 |
 | PUT | `/{recurso}/{id}` | 200, 400, 404, 409, 500 |
+| PATCH | `/{recurso}/{id}` (solo los campos que cambian) | 200, 400, 404, 409, 500 |
 | DELETE | `/{recurso}/{id}` | 204, 400, 404, 409, 500 |
 
 \* 404 cuando una entidad relacionada indicada en el cuerpo no existe.
+
+En el PATCH solo se envían los campos que se quieren cambiar (por ejemplo `{"price": 13.5}`); los que no se envían conservan su valor, y se aplican las mismas validaciones que en el POST y el PUT.
 
 | Recurso | Filtros (GET) |
 |---|---|
@@ -112,6 +115,14 @@ Todas las entidades tienen las cinco operaciones CRUD:
 | `/movements` | `type`, `materialCode`, `employeeId` |
 
 Los filtros de texto buscan coincidencias parciales y se pueden combinar. La especificación completa está en `warehouse.yaml` (se puede visualizar en https://editor.swagger.io).
+
+### Consultas (JPQL y SQL nativo)
+
+| Endpoint | Qué devuelve | Consulta |
+|---|---|---|
+| `GET /products/low-stock` | Productos activos con el stock por debajo del mínimo, de menor a mayor stock | JPQL (`ProductRepository.findLowStock`) |
+| `GET /categories/stock-summary` | Por cada categoría: nº de productos activos, unidades en stock y valor del stock (stock × precio) | SQL nativo con `LEFT JOIN` y `GROUP BY` (`CategoryRepository.getStockSummary`) |
+| `GET /movements/between?from=2026-12-01&to=2026-12-31` | Movimientos entre dos fechas (ambas obligatorias, formato `yyyy-MM-dd`; 400 si faltan, si no son fechas o si `from` es posterior a `to`) | JPQL con parámetros (`MovementRepository.findBetweenDates`) |
 
 ### Formato de los errores
 

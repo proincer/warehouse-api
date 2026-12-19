@@ -5,6 +5,7 @@ import com.svalero.warehouse.domain.Movement;
 import com.svalero.warehouse.domain.Product;
 import com.svalero.warehouse.dto.MovementInDto;
 import com.svalero.warehouse.dto.MovementOutDto;
+import com.svalero.warehouse.dto.MovementPatchDto;
 import com.svalero.warehouse.exception.BadRequestException;
 import com.svalero.warehouse.exception.EmployeeNotFoundException;
 import com.svalero.warehouse.exception.MovementNotFoundException;
@@ -16,7 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -31,6 +34,17 @@ public class MovementService {
 
     public List<MovementOutDto> getMovements(String type, Long materialCode, Long employeeId) {
         List<Movement> movements = movementRepository.findByFilters(type, materialCode, employeeId);
+        return movements.stream()
+                .map(this::toOutDto)
+                .toList();
+    }
+
+    // Desde el inicio del día "from" (00:00) hasta el final del día "to" (23:59:59.999...)
+    public List<MovementOutDto> getMovementsBetween(LocalDate from, LocalDate to) throws BadRequestException {
+        if (from.isAfter(to)) {
+            throw new BadRequestException("The 'from' date must be before or equal to the 'to' date");
+        }
+        List<Movement> movements = movementRepository.findBetweenDates(from.atStartOfDay(), to.atTime(LocalTime.MAX));
         return movements.stream()
                 .map(this::toOutDto)
                 .toList();
@@ -102,6 +116,30 @@ public class MovementService {
         Movement updatedMovement = movementRepository.save(movement);
 
         return toOutDto(updatedMovement);
+    }
+
+    // Igual que el PUT: modificar un movimiento NO recalcula el stock
+    public MovementOutDto patchMovement(long movementId, MovementPatchDto movementPatchDto)
+            throws MovementNotFoundException, ProductNotFoundException, EmployeeNotFoundException {
+        Movement movement = movementRepository.findById(movementId)
+                .orElseThrow(MovementNotFoundException::new);
+
+        if (movementPatchDto.getMaterialCode() != null) {
+            movement.setProduct(productRepository.findByMaterialCode(movementPatchDto.getMaterialCode())
+                    .orElseThrow(ProductNotFoundException::new));
+        }
+        if (movementPatchDto.getEmployeeId() != null) {
+            movement.setEmployee(employeeRepository.findById(movementPatchDto.getEmployeeId())
+                    .orElseThrow(EmployeeNotFoundException::new));
+        }
+        if (movementPatchDto.getType() != null) movement.setType(movementPatchDto.getType());
+        if (movementPatchDto.getQuantity() != null) movement.setQuantity(movementPatchDto.getQuantity());
+        if (movementPatchDto.getUnitPrice() != null) movement.setUnitPrice(movementPatchDto.getUnitPrice());
+        if (movementPatchDto.getReason() != null) movement.setReason(movementPatchDto.getReason());
+        if (movementPatchDto.getConfirmed() != null) movement.setConfirmed(movementPatchDto.getConfirmed());
+        Movement patchedMovement = movementRepository.save(movement);
+
+        return toOutDto(patchedMovement);
     }
 
     // Borrar un movimiento tampoco recalcula el stock

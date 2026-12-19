@@ -2,6 +2,7 @@ package com.svalero.warehouse.controller;
 
 import com.svalero.warehouse.dto.TechnicalSheetInDto;
 import com.svalero.warehouse.dto.TechnicalSheetOutDto;
+import com.svalero.warehouse.dto.TechnicalSheetPatchDto;
 import com.svalero.warehouse.exception.ConflictException;
 import com.svalero.warehouse.exception.ProductNotFoundException;
 import com.svalero.warehouse.exception.TechnicalSheetNotFoundException;
@@ -56,6 +57,15 @@ public class TechnicalSheetController {
         logger.info("PUT /technical-sheets/{}", technicalSheetId);
         TechnicalSheetOutDto updatedTechnicalSheet = technicalSheetService.updateTechnicalSheet(technicalSheetId, technicalSheetInDto);
         return new ResponseEntity<>(updatedTechnicalSheet, HttpStatus.OK);
+    }
+
+    @PatchMapping("/technical-sheets/{technicalSheetId}")
+    public ResponseEntity<TechnicalSheetOutDto> patchTechnicalSheet(@PathVariable long technicalSheetId,
+            @Valid @RequestBody TechnicalSheetPatchDto technicalSheetPatchDto)
+            throws TechnicalSheetNotFoundException, ProductNotFoundException, ConflictException {
+        logger.info("PATCH /technical-sheets/{} ({})", technicalSheetId, technicalSheetPatchDto);
+        TechnicalSheetOutDto patchedTechnicalSheet = technicalSheetService.patchTechnicalSheet(technicalSheetId, technicalSheetPatchDto);
+        return new ResponseEntity<>(patchedTechnicalSheet, HttpStatus.OK);
     }
 
     @DeleteMapping("/technical-sheets/{technicalSheetId}")

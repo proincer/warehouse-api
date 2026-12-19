@@ -1,0 +1,5 @@
+{
+  "errorCode": 400,
+  "errorMessage": "The 'from' date must be before or equal to the 'to' date",
+  "errors": {}
+}

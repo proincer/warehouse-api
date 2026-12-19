@@ -1,0 +1,22 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "/categories/1",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.name",
+          "equalTo": ""
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "categories/categoryValidationError.json"
+  }
+}
