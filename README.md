@@ -114,7 +114,7 @@ En el PATCH solo se envían los campos que se quieren cambiar (por ejemplo `{"pr
 | `/technical-sheets` | `fragile`, `material`, `color` |
 | `/movements` | `type`, `materialCode`, `employeeId` |
 
-Los filtros de texto buscan coincidencias parciales y se pueden combinar. La especificación completa está en `warehouse.yaml` (se puede visualizar en https://editor.swagger.io).
+Los filtros de texto buscan coincidencias parciales y se pueden combinar. Los proveedores incluyen además sus coordenadas (`latitude` y `longitude`, opcionales) para mostrarlos en un mapa. La especificación completa está en `warehouse.yaml` (se puede visualizar en https://editor.swagger.io).
 
 ### Consultas (JPQL y SQL nativo)
 

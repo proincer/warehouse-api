@@ -33,4 +33,8 @@ public class Supplier {
     private boolean active = true;
     @Column(name = "registration_date")
     private LocalDate registrationDate;
+    @Column
+    private Double latitude;
+    @Column
+    private Double longitude;
 }
