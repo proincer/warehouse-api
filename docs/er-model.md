@@ -28,6 +28,8 @@ erDiagram
     int deliveryDays "min 1"
     boolean active
     LocalDate registrationDate
+    Double latitude "-90 to 90 (map)"
+    Double longitude "-180 to 180 (map)"
   }
   LOCATION {
     Long id PK
@@ -105,4 +107,5 @@ erDiagram
   - `ADJUSTMENT`: fija el stock al valor indicado (puede ser 0).
 - Si no se indica `unitPrice`, el movimiento toma el precio del producto.
 - Modificar o borrar un movimiento **no recalcula el stock**: los movimientos son el histórico del almacén, y para corregir el stock se registra un `ADJUSTMENT`.
+- Los proveedores pueden tener coordenadas (`latitude` de -90 a 90 y `longitude` de -180 a 180) para mostrarlos en un mapa. Son opcionales y, como el resto de campos opcionales, un PUT o un PATCH sin ellas no borra las que ya había.
 - Las fechas de alta (`creationDate`, `registrationDate`) y la fecha del movimiento las pone el servidor. Si no se envían, `hireDate` y `revisionDate` toman la fecha del día.

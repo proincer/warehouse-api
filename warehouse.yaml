@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Warehouse API
   description: API to manage a warehouse with aisles, shelves and levels
-  version: 2.0.0
+  version: 2.1.0
 servers:
   - url: http://localhost:8080
     description: Spring Boot API
@@ -1354,6 +1354,20 @@ components:
           type: boolean
           description: Whether the supplier is active
           example: true
+        latitude:
+          type: number
+          format: double
+          description: Latitude of the supplier (for the map)
+          example: 41.6488
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          format: double
+          description: Longitude of the supplier (for the map)
+          example: -0.8891
+          minimum: -180
+          maximum: 180
     SupplierPatch:
       type: object
       description: All the fields are optional
@@ -1395,6 +1409,20 @@ components:
           type: boolean
           description: Whether the supplier is active
           example: true
+        latitude:
+          type: number
+          format: double
+          description: Latitude of the supplier (for the map)
+          example: 41.6488
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          format: double
+          description: Longitude of the supplier (for the map)
+          example: -0.8891
+          minimum: -180
+          maximum: 180
     SupplierOut:
       allOf:
         - type: object
